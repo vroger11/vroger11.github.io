@@ -16,7 +16,7 @@ Ces dernières années, les modèles de diffusion se sont imposés comme un outi
 
 De nouveaux cours apparaissent pour expliquer le fonctionnement de ces méthodes. L'un d'entre eux est [How Diffusion Models Works](https://www.deeplearning.ai/short-courses/how-diffusion-models-work/) de DeepLearning.ai. Il fournit d'excellents carnets de notes pour créer notre premier modèle de diffusion/pipeline. Cependant, il est fastidieux de mettre en œuvre une telle approche à partir de zéro en utilisant uniquement la bibliothèque PyTorch (mais c'est un excellent moyen d'apprendre le fonctionnement d'une telle méthode).
 
-Dans cet article de blog, nous allons nous plonger dans l'implémentation d'un UNet inconditionnel en utilisant la bibliothèque [Diffusers](https://github.com/huggingface/diffusers) de deeplearning.ai. Nous allons parcourir les composants clés du code, expliquer comment le processus de diffusion est modélisé avec la bibliothèque Diffusers. Tout le code (sous forme de nortebook) les poids du réseau peuvent être trouvés [ici](https://github.com/vroger11/diffusers-tutorials).
+Dans cet article de blog, nous allons nous plonger dans l'implémentation d'un UNet inconditionnel en utilisant la bibliothèque [Diffusers](https://github.com/huggingface/diffusers) de deeplearning.ai. Nous allons parcourir les composants clés du code, expliquer comment le processus de diffusion est modélisé avec la bibliothèque Diffusers. Tout le code (sous forme de notebook) et les poids du réseau peuvent être trouvés [ici](https://github.com/vroger11/diffusers-tutorials).
 
 !!!info "Note"
     Ce billet n'explique pas le fonctionnement des modèles de diffusion, mais comment utiliser la librairie diffusers pour se simplifier la vie.
@@ -112,7 +112,7 @@ def train(unet: UNet2DModel, noise_scheduler: DDPMScheduler, dataloader: DataLoa
         print(f"Epoch {epoch + 1}/{num_epochs}, Loss: {epoch_loss}")
 ```
 
-Cette fonction affiche la perte moyenne de chaque époque. Pour entraîner le modèle, nous faisons le forward du modèle sur des timeteps aléatoires avec des données provenant d'un dataloader. Ensuite nous calculons la perte sur le bruit prédit pour optimiser les paramètres de notre modèle. Dans le notebook, nous avons utilisé le dataloader de deeplearning.ai, donc rien de nouveau sous le soleil 😛. Comme vous pouvez le voir, la bibliothèque Diffusers n'est pas magique et nécessite que nous implémentions certaines choses nous-mêmes.
+Cette fonction affiche la perte moyenne de chaque époque. Pour entraîner le modèle, nous faisons le forward du modèle sur des timesteps aléatoires avec des données provenant d'un dataloader. Ensuite nous calculons la perte sur le bruit prédit pour optimiser les paramètres de notre modèle. Dans le notebook, nous avons utilisé le dataloader de deeplearning.ai, donc rien de nouveau sous le soleil 😛. Comme vous pouvez le voir, la bibliothèque Diffusers n'est pas magique et nécessite que nous implémentions certaines choses nous-mêmes.
 
 Pour sauvegarder notre modèle pré-entraîné, une seule ligne est nécessaire :
 
@@ -155,8 +155,8 @@ fig.show()
 ![images générées](../../../assets/images/diffusers/tutorial_1_unconditional.png)
 
 Nous y voilà, nous avons généré nos premiers exemples en utilisant la librairie diffusers.
-Dans un prochain article de blog, nous verrons comment générer des exemples à partir d'une vérité de terrain (au lieu de tutoriels n'utilisant que du texte et de suivre le cours deeplearning ai).
+Dans un prochain article de blog, nous verrons comment générer des exemples à partir d'une vérité de terrain (au lieu de tutoriels n'utilisant que du texte et de suivre le cours deeplearning.ai).
 
 J'espère que cela aidera et/ou inspirera certains d'entre vous.
 
-A bientôt, Vincent.
+À bientôt, Vincent.

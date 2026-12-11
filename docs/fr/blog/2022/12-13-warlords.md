@@ -8,7 +8,7 @@ tags:
     - Visualisations
 hide:
   - navigation
-excerpt: Second épisode des tournois d'age of empires 2 que j'ai suivis, par conséquent nouvelles visualisations 😃.
+excerpt: Second épisode des tournois d'Age of Empires 2 que j'ai suivis, par conséquent nouvelles visualisations 😃.
 ---
 
 Ce billet est le second épisode de ma série de tournois Age of Empires 2 (jetez un coup d'œil à [mon premier](12-08-redbull-wololo-legacy.md) si vous l'avez manqué).
@@ -19,7 +19,7 @@ Cette fois, j'ai amélioré mes visualisations sur les aspects suivants :
 
 - utiliser une meilleure police de caractères (ici Nimbus Sans) ;
 - éviter les titres dans mes graphiques, comme nous les avons dans le post Reddit et sur ce blog ;
-- intégrer le logo du tournoi dans chaque visualisation :
+- intégrer le logo du tournoi dans chaque visualisation ;
 - intégrer des informations sur les données utilisées (ici je n'ai utilisé que les données de Liquipedia, mais je pourrais ajouter d'autres sources dans les tournois futurs) ;
 - augmenter la taille de la police pour être plus facile à lire (peut-être pas assez pour les smartphones, cependant).
 
@@ -27,7 +27,7 @@ Assez parlé, regardons maintenant mon travail 😃.
 
 ## Réalisations des joueurs
 
-Ma première visualisation était celle qui montrait les réalisations de chaque joueur concernant leur rang à côté du nombre de matchs qu'ils ont gagné, perdu.
+Ma première visualisation était celle qui montrait les réalisations de chaque joueur concernant leur rang à côté du nombre de matchs qu'ils ont gagnés, perdus.
 Ici, Classic Pro a dû déclarer forfait et Jordan a eu une victoire automatique.
 J'ai essayé des choses pour l'illustrer, mais je n'étais pas satisfait du résultat, alors j'ai fini avec le suivant :
 
@@ -61,7 +61,7 @@ Ici, comme pour la visualisation ci-dessus, j'ai trié les abscisses en fonction
 Je pense que c'est mieux que de les trier par ordre alphabétique.
 Certains ont demandé le taux de victoire, si c'est compréhensible pour les civilisations jouées plus de 10 fois, je doute que ce soit bon pour l'autre cas.
 J'aime toujours autant les discussions que cela génère 😄.
-Malgré tout, je compte travailler sur celui-ci pour en ajoutant des informations.
+Malgré tout, je compte travailler sur celui-ci pour y ajouter des informations.
 
 <figure markdown="span">
 ![Tué/mort pour chaque civilisation jouée](../../../assets/images/dataviz/aoe/warlords/1/civ_played.png){:width="1200px"}

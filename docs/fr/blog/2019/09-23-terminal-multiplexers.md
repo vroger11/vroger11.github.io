@@ -11,10 +11,10 @@ hide:
 excerpt: Explication pour avoir plusieurs sessions/fenêtres dans un seul terminal !
 ---
 
-## Qu'est qu'un multiplexeur de terminaux?
+## Qu'est-ce qu'un multiplexeur de terminaux?
 
 Un multiplexeur de terminaux est un outil permettant d'avoir plusieurs sessions/fenêtres dans un seul terminal.
-C'est utile pour partager un écran de terminal en plusieurs invités de commandes et/ou d'avoir une multitude d'invités de commandes accessibles à partir d'un seul terminal.
+C'est utile pour partager un écran de terminal en plusieurs invites de commandes et/ou d'avoir une multitude d'invites de commandes accessibles à partir d'un seul terminal.
 L'utilisation la plus intéressante est d'utiliser les multiplexeurs de terminaux sur un serveur/ordinateur distant pour réaliser des calculs (par exemple apprendre un modèle sur GPU).
 En effet, à travers une connexion ssh vous ne pouvez pas vous déconnecter sans tuer le processus réalisant le calcul.
 Tandis que le multiplexeur de terminaux permet de garder une session active même après déconnexion.
@@ -63,7 +63,7 @@ Avant, observons le résultat attendu:
 Je n'ai pas énormément changé la configuration par défaut, on retrouve la barre de status en bas.
 Cette dernière contient:
 
-- la fenêtre courante en bleue (les autres sont en vert)
+- la fenêtre courante en bleu (les autres sont en vert)
 - en bas à droite se trouve l'utilisation globale en RAM CPU et GPU.
 
 #### Installation
@@ -85,7 +85,7 @@ Mes scripts de récupération d'informations système sont les suivants:
   Si vous voulez améliorer ce comportement, n'hésitez pas à contribuer.
 - le script `ram.sh` permet de récupérer l'utilisation de la RAM CPU par la machine.
 
-Le fichier de configuration de tmux active l'intégration avec la souris (pour utiliser la molette, sélectionner l'invité de commande et redimensionner les fenêtres adjacentes)
+Le fichier de configuration de tmux active l'intégration avec la souris (pour utiliser la molette, sélectionner l'invite de commande et redimensionner les fenêtres adjacentes).
 Il modifie également certaines couleurs et les informations affichées dans la barre de status.
 La barre de status est mise à jour toutes les 10 secondes.
 Allez voir le livre [The Tao of tmux](https://leanpub.com/the-tao-of-tmux/read#status-bar) pour personnaliser votre tmux à vos besoins.
@@ -121,7 +121,7 @@ Si vous voulez connaitre d'autres raccourcis et savoir comment faire pour gérer
 ## Changement du comportement par défaut de partage d'écran
 
 À chaque fois que je partageais un écran en deux, je me suis rendu compte que j'effectuais toujours les mêmes commandes `cd`.
-Pour pallierr à ceci, j'ai ajouté les lignes suivantes dans mon fichier `tmux.conf`:
+Pour pallier à ceci, j'ai ajouté les lignes suivantes dans mon fichier `tmux.conf`:
 
 ```bash
 bind % split-window -h -c "#{pane_current_path}"
@@ -132,7 +132,7 @@ Maintenant les nouveaux écrans s'ouvrent dans le même répertoire que le termi
 
 ## Bonus: Alternative pour les utilisateurs de Gnome
 
-Si vous voulez un environnement préconfiguré par défaut et que vous utilisez Gnome ainsi gnome-terminal, je vous recommande de regarder [Byobu](https://www.byobu.org/).
+Si vous voulez un environnement préconfiguré par défaut et que vous utilisez Gnome ainsi que gnome-terminal, je vous recommande de regarder [Byobu](https://www.byobu.org/).
 Leur site contient une vidéo explicative sur leur page d'accueil.
 Les raccourcis de byobu ne fonctionnent pas avec tous les terminaux (ce qui ne me convient pas vu que j'utilise konsole).
 

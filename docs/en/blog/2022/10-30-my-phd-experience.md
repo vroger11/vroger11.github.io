@@ -14,7 +14,7 @@ It's been a while; there was no second-year review due to mixed feelings during 
 
 As a reminder, this thesis was supervised by [Julien Pinquier](https://www.irit.fr/~Julien.Pinquier/index_en.php), [Jérôme Farinas](https://www.irit.fr/~Jerome.Farinas/), and [Virginie Woisard](https://lnpl.univ-tlse2.fr/accueil/membres/virginie-woisard). It was conducted at [IRIT](https://www.irit.fr/) (Toulouse, France).
 
-In this post, I will share with you a summary of my work, some feelings and advises I have to share.
+In this post, I will share with you a summary of my work, some feelings and advice I have to share.
 
 ## Thesis summary
 
@@ -39,11 +39,11 @@ Once my manuscript goes online, I will add a link to it here for those intereste
 
 Like my manuscript, I used Latex (with beamer) for my presentation! It is not a common choice (I did not see any thesis presentation using Latex) but if you are used to it, you gain so much time to focus on the content instead of the form. I did create my own theme (not from scratch I am not a mad man 🤣) and it was near complete before working on my thesis presentation (as I used beamer for my weekly presentations with my supervisors).
 
-Now let’s talk a little about my feelings, I was stressed for sure, this moment intimidated me. It is so formal, especially the time to complete the presentation (45 min in my case). Usually when I present things, if I take 5/10 more or fewer minutes than expected, and it is fine. But there, I did not have this margin of error. This stressed me and even if I did rehearsal a lot for this one, the more I prepared, the more I felt stressed. Funny thing is when there were problems (people arriving while I was started, missing slides, slides not shared at the beginning and so on) it makes me forgot about the stressing things of the experience.
+Now let’s talk a little about my feelings, I was stressed for sure, this moment intimidated me. It is so formal, especially the time to complete the presentation (45 min in my case). Usually when I present things, if I take 5/10 more or fewer minutes than expected, and it is fine. But there, I did not have this margin of error. This stressed me and even if I rehearsed a lot for this one, the more I prepared, the more I felt stressed. Funny thing is when there were problems (people arriving while I was starting, missing slides, slides not shared at the beginning and so on) it made me forget about the stressing things of the experience.
 For those who weren't there, you can see my presentation/"performance" [here](https://youtu.be/yvYZDBKdzB8) (sorry folks, this video is in French).
-I think I could have reduced my stress if I did a rehearsal in the amphitheater and use a digital chronometer (with a large screen) on both my rehearsal and the final day.
+I think I could have reduced my stress if I did a rehearsal in the amphitheater and used a digital chronometer (with a large screen) on both my rehearsal and the final day.
 
-I was more at easy with the questions, there I was not limited by the time to answer the jury. Also, the fact that it was interactive reduce the formal aspect of it. Then, after the jury deliberated, I received my PhD title! What an incredible feeling, a mix of joy, stress and relief. All make me cry at the end, what a great moment!
+I was more at ease with the questions, there I was not limited by the time to answer the jury. Also, the fact that it was interactive reduced the formal aspect of it. Then, after the jury deliberated, I received my PhD title! What an incredible feeling, a mix of joy, stress and relief. All of it made me cry at the end, what a great moment!
 
 I hope this will help and/or inspire some of you.
 

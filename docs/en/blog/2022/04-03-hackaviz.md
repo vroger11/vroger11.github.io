@@ -10,12 +10,12 @@ hide:
 excerpt: My second participation in the hackaviz event organized by the Toulouse dataviz association.
 ---
 
-In this blog post, I will present you my participation to the [Hackaviz 2022](https://github.com/ToulouseDataViz/Hackaviz2022).
+In this blog post, I will present you my participation in the [Hackaviz 2022](https://github.com/ToulouseDataViz/Hackaviz2022).
 The Hackaviz is a contest organized by the data visualization association called [Toulouse dataviz](https://toulouse-dataviz.fr/).
-It consists in telling a story using data made available.
+It consists of telling a story using data made available.
 
 I have fun making data visualizations in my free time, so I participated solo.
-You can find my participation to the previous year [here](../2021/09-19-hackaviz.md).
+You can find my participation in the previous year [here](../2021/09-19-hackaviz.md).
 The code I used will be available soon.
 
 ## Results

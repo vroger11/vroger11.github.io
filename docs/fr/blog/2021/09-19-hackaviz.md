@@ -11,7 +11,7 @@ excerpt: La visualisation que j'ai proposée lors de l'hackaviz 2021 (organisé 
 ---
 
 Dans ce nouvel article de blog, je vais vous présenter ma participation à l'[Hackaviz 2021](https://github.com/ToulouseDataViz/Hackaviz2021).
-L'Hackaviz est un concours organisé par l'association de visualisation de données nommée [Toulouse dataviz](https://toulouse-dataviz.fr/). Elle consiste à raconter une histoire en utilisant des données Toulousaines mises à disposition.
+L'Hackaviz est un concours organisé par l'association de visualisation de données nommée [Toulouse dataviz](https://toulouse-dataviz.fr/). Il consiste à raconter une histoire en utilisant des données Toulousaines mises à disposition.
 
 M'amusant à faire des visualisations de données sur mon temps libre, j'y ai donc participé en solo.
 Le code que j'ai utilisé est disponible [ici](https://github.com/vroger11/hackaviz2021).
@@ -28,10 +28,10 @@ Voyons cela au travers de ma réalisation :
 assets/interactive_dataviz/hackaviz2021/fr_result.html
 --8<--
 
-Étant une figure interactive n'hésitez pas à passer vos souris sur les régions colorées pour avoir plus de détails (le nombre de transactions par type et la valeur moyenne de ces transactions).
+Étant une figure interactive n'hésitez pas à passer votre souris sur les régions colorées pour avoir plus de détails (le nombre de transactions par type et la valeur moyenne de ces transactions).
 
 Ainsi, Toulouse n'est pas la ville (parmi les villes dont les données sont disponibles) ayant le plus de transactions foncières. Montpellier (chef-lieu de l'ancienne région Languedoc-Roussillon) et Nîmes sont légèrement devant (2332 pour Toulouse vs 2481 pour Montpellier vs 2729 pour Nîmes). Tandis que Béziers avec ses 4251 transactions est largement devant les autres villes.
-En regardant plus en détail ce graphique, on s'aperçoit qu'excepté Toulouse, les villes les plus dynamiques foncièrement sont les villes proches de la mer Méditerranée. La valeur moyenne des transactions sur cette zone est globalement plus élevé que pour les villes moins dynamiques foncièrement.
+En regardant plus en détail ce graphique, on s'aperçoit qu'excepté Toulouse, les villes les plus dynamiques foncièrement sont les villes proches de la mer Méditerranée. La valeur moyenne des transactions sur cette zone est globalement plus élevée que pour les villes moins dynamiques foncièrement.
 
 Ainsi, le bassin méditerranéen est une zone d'attraction pour les activités foncières.
 

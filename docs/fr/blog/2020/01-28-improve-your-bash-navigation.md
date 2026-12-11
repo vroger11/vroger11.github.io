@@ -20,8 +20,8 @@ Dans cet article de blogue, je vais décrire mes habitudes et comment je configu
 
 ## Utiliser le bashrc par défaut d'Ubuntu
 
-La configuration par défaut d'Ubuntu est adaptée à l'usage quotidien et je me sers cette configuration comme base pour la mienne.
-Avant faisons la revue de la configuration de base d'Ubuntu.
+La configuration par défaut d'Ubuntu est adaptée à l'usage quotidien et je me sers de cette configuration comme base pour la mienne.
+Avant, faisons la revue de la configuration de base d'Ubuntu.
 
 ### Complétion par défaut
 
@@ -37,12 +37,12 @@ Comme dans l'exemple suivant:
   ![Default completion output](../../../assets/images/bash_config/default_tab_behavior.gif)
 </figure>
 
-Dans la prochaine section nous verrons comment configurer bash pour qu'il soit plus consistent et utile.
+Dans la prochaine section nous verrons comment configurer bash pour qu'il soit plus cohérent et utile.
 
 ### La recherche récursive
 
 Pour accéder aux commandes précédemment écrites dans le terminal, vous pouvez utiliser la touche flèche vers le haut.
-Si vous connaissez une partie de la commande que vous voulez réutiliser (et que cette commande n'a pas été écrite récemment) vous pouvez utiliser le mode récursif.
+Si vous connaissez une partie de la commande que vous voulez réutiliser (et que cette commande n'a pas été écrite récemment), vous pouvez utiliser le mode récursif.
 Pour entrer dans le mode récursif, vous devez taper les touches Ctrl+R et écrire les premières lettres de votre choix (`ssh` par exemple).
 Le résultat est la première commande correspondant à votre recherche de votre historique bash.
 Si vous voulez les résultats suivants issus de votre historique bash, vous avez juste à presser les touches Ctrl+R.
@@ -58,7 +58,7 @@ sudo apt install libnotify-bin
 ```
 
 Cette commande envoie une notification à votre environnement de bureau lorsqu'elle est exécutée.
-Je l'utilise souvent avec un et logique pendant que je fais du prototypage de modèles léger.
+Je l'utilise souvent avec un et logique pendant que je fais du prototypage de modèles légers.
 Voici un exemple que vous pouvez essayer chez vous pour mieux comprendre son utilité:
 
 ```bash
@@ -73,9 +73,9 @@ Avant de commencer, je vous conseille de faire une sauvegarde de votre bashrc.
 cp ~/.bashrc ~/.bashrc_back
 ```
 
-### Personnaliser l'invité de commandes
+### Personnaliser l'invite de commandes
 
-C'est la partie cosmétique, mais comme vous allez voir l'invité de commandes à chaque ligne que vous écrivez autant qu'il vous convienne.
+C'est la partie cosmétique, mais comme vous allez voir l'invite de commandes à chaque ligne que vous écrivez autant qu'il vous convienne.
 Pour le personnaliser, il vous faut changer la variable PS1.
 La mienne est comme suit:
 
@@ -109,7 +109,7 @@ PATH=~/bin:$PATH
 Comme vu dans la précédente section, le comportement par défaut de complétion n'est pas incroyable.
 Par défaut, la touche tabulation est liée à la commande complete.
 Heureusement, bash est livré avec une alternative: menu-complete.
-menu-complete fait que la touche de tabulation, mais liste les suggestions sous forme de cycle.
+menu-complete fait ce que fait la touche de tabulation, mais liste les suggestions sous forme de cycle.
 Voici le même exemple que précédemment, mais utilisant menu-complete:
 
 <figure markdown="span">

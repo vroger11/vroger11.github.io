@@ -59,7 +59,7 @@ sphinx-quickstart
 Dans les instructions de quickstart, choisissez de séparer les dossiers sources des dossiers de build/résultats (ceci facilitera les prochaines étapes).
 Remplissez le reste comme bon vous semble.
 
-Après cela, Sphinx créé deux dossiers (`docs/sources` and `docs/build`) et un fichier de compilation (`docs/Makefile`).
+Après cela, Sphinx crée deux dossiers (`docs/sources` et `docs/build`) et un fichier de compilation (`docs/Makefile`).
 
 Les fichiers sources sphinx se trouvent dans `docs/sources` et le fichier `index.rst` représente la page de présentation de votre documentation (l'équivalent de `index.html` pour un site internet).
 Pour compiler votre documentation en un site internet ou un fichier pdf, vous pouvez utiliser le fichier de compilation (en utilisant `make html` ou `make pdf`).
@@ -77,7 +77,7 @@ Par conséquent, c'est ce que je vais expliquer dans cette partie.
 
 ### Lier un fichier rst à l'aide du doctree
 
-Pour rajouter un lien vers un fichier (disons `extra_document.rst`) il vous faut ajouter `extra_document` dans le doctre comme suit:
+Pour rajouter un lien vers un fichier (disons `extra_document.rst`), il vous faut ajouter `extra_document` dans le doctree comme suit:
 
 ```rst
 .. toctree::
@@ -113,14 +113,14 @@ Maintenant, installons `m2r`:
 pip install m2r
 ```
 
-Ensuite, nous devons modifier le fichier `source/config.py` pour lui  ajouter cette ligne:
+Ensuite, nous devons modifier le fichier `source/config.py` pour lui ajouter cette ligne:
 
 ```python
 extensions.append("m2r")
 ```
 
 Maintenant, vous pouvez utiliser des fichiers markdown pour votre documentation.
-Vous pouvez ajoutez ces derniers dans le doctree (comme pour les fichiers `rst`) ou les inclure en utilisant `mdinclude`.
+Vous pouvez ajouter ces derniers dans le doctree (comme pour les fichiers `rst`) ou les inclure en utilisant `mdinclude`.
 Un petit exemple avec `mdinclude`:
 
 ```bash
@@ -148,7 +148,7 @@ import sys
 sys.path.insert(0, os.path.abspath('../..'))
 ```
 
-Pour utiliser le format numpy dans vos docstring vous devez également ajouter l'extension napoleon dans le fichier `source/config.py`:
+Pour utiliser le format numpy dans vos docstrings, vous devez également ajouter l'extension napoleon dans le fichier `source/config.py`:
 
 ```python
 extensions.append('sphinx.ext.napoleon')
@@ -167,7 +167,7 @@ Pour plus de détails, suivez la [documentation officielle](https://www.sphinx-d
 .. automodule:: project_folder.module
 ```
 
-##### Utiliser toutes les docstring d'un module
+##### Utiliser toutes les docstrings d'un module
 
 ```rst
 .. automodule:: project_folder.module
@@ -239,7 +239,7 @@ git clean -fdx
 
 Maintenant, nous devons modifier le makefile pour utiliser la branche gh-branch et le dossier `my_project_gh_pages`.
 
-Pour cela, éditez le fichier `my_project/my_project_code/docs/Makefile` tel que la variable `BUILDDIR` soit comme tel:
+Pour cela, éditez le fichier `my_project/my_project_code/docs/Makefile` pour que la variable `BUILDDIR` soit comme suit:
 
 ```
 BUILDDIR      = ../../my_project_gh_pages/
@@ -267,7 +267,7 @@ La documentation est maintenant disponible sous `https://username.github.io/my_p
 
 ### Forcer la désactivation de jekyll
 
-Les serveurs de GitHub utilisent jekyll et cela peut provoquer des erreurs d'interprétations de fichiers html générés par sphinx.
+Les serveurs de GitHub utilisent jekyll et cela peut provoquer des erreurs d'interprétation de fichiers html générés par sphinx.
 Heureusement, nous pouvons désactiver jekyll.
 
 À l'intérieur du dossier `my_project/my_project_gh_pages/html` tapez les commandes suivantes:
@@ -290,11 +290,11 @@ Vous pouvez ajouter une commande dans votre Makefile:
 ```
 
 Maintenant, en tapant `make pushhtml` vous pouvez construire votre documentation, la commiter et la pousser automatiquement sur GitHub.
-Elle reste au côté de la commande `make html` qui peut être utilisée pour tester vos documentations dans les pousser sur GitHub.
+Elle reste au côté de la commande `make html` qui peut être utilisée pour tester vos documentations sans les pousser sur GitHub.
 
 ## Sources/Inspirations
 
-- [La documentation Official de sphinx](https://www.sphinx-doc.org/en/master/usage/quickstart.html)
+- [La documentation officielle de sphinx](https://www.sphinx-doc.org/en/master/usage/quickstart.html)
 
 - [Getting started with sphinx](https://docs.readthedocs.io/en/stable/intro/getting-started-with-sphinx.html)
 

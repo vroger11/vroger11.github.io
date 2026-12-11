@@ -8,7 +8,7 @@ tags:
     - Visualisations
 hide:
   - navigation
-excerpt: Encore une fois, un autre tournoi d'age of empires 2, voyons mes nouvelles visualisations.
+excerpt: Encore une fois, un autre tournoi d'Age of Empires 2, voyons mes nouvelles visualisations.
 ---
 
 Ce billet est le troisième épisode de ma série de tournois Age of Empires 2 (jetez un coup d'œil à [mon premier](../2022/12-08-redbull-wololo-legacy.md) et à mon [second](../2022/12-13-warlords.md) si vous les avez manqués).
@@ -21,7 +21,7 @@ Regardons maintenant ce travail 😃.
 
 ## Réalisations des joueurs
 
-Ma première visualisation est celle montrant chaque rang obtenu des joueurs avec le nombre de matchs qu'ils ont gagné, perdu.
+Ma première visualisation est celle montrant chaque rang obtenu des joueurs avec le nombre de matchs qu'ils ont gagnés, perdus.
 Ici, il y avait moins de joueurs pour l'évènement principal, mais malgré tout nous avons pu assister à de beaux matchs.
 
 <figure markdown="span">
@@ -51,7 +51,7 @@ Ceci a plu, mais j'aimerais trouver un affichage plus adapté pour la suite.
 
 Ici, j'ai rajouté les informations de snipe et ban venant des drafts des joueurs.
 J'aime toujours autant les discussions que ce graphe génère 😄.
-J'ai eu quelques pistes pour améliorer ce graphe (dont avoir les snipe/bans/mort comme étant des valeurs négatives), nous verrons au prochain tournois si j'obtiens de meilleures visualisations.
+J'ai eu quelques pistes pour améliorer ce graphe (dont avoir les snipe/bans/mort comme étant des valeurs négatives), nous verrons au prochain tournoi si j'obtiens de meilleures visualisations.
 
 <figure markdown="span">
 ![Tué/mort pour chaque civilisation jouée](../../../assets/images/dataviz/aoe/tgm/1/civ_played.png){:width="1200px"}

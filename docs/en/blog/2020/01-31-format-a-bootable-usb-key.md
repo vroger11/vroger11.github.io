@@ -9,10 +9,10 @@ hide:
 excerpt: As bootable USB keys can be hard to format with GUI using gparted, this reminder can save a lot of time searching for a solution.
 ---
 
-This post is mostly a remainder for me as it struggles me every time 😜.
+This post is mostly a reminder for me as it is a struggle every time 😜.
 After making a USB key bootable with any distribution, I get an error message when I want to format it with a graphical interface (tested with gnome-disk, kde partition manager and gparted).
 
-This is the steps I have to do to be able to modify this USB key using one of the graphical interfaces I listed.
+These are the steps I have to do to be able to modify this USB key using one of the graphical interfaces I listed.
 
 ## Identify the USB key name on your system
 

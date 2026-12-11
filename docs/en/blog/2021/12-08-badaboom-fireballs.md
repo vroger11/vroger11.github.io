@@ -10,10 +10,10 @@ hide:
 excerpt: Visualizations created to explore CNEOS data (NASA project).
 ---
 
-In this new blog post, I'm going to present you the continuation of my work on my library [badaboom](https://github.com/vroger11/badaboom)).
+In this new blog post, I'm going to present you the continuation of my work on my library [badaboom](https://github.com/vroger11/badaboom).
 This article follows my previous article about my badaboom project (you can find this article [here](09-12-badaboom-asteroids.md)).
 For this second part, I realized the analysis of fireballs.
-Fireballs are astronomical terms for meteors that are exceptionally bright and spectacular enough to be seen over a wide area.
+Fireball is the astronomical term for meteors that are exceptionally bright and spectacular enough to be seen over a wide area.
 
 For this work, I used the CNEOS database (owned by NASA).
 For this article, I will start by presenting you the elements present in this database and finish by showing you the first results I obtained (I will update this post as I progress).
@@ -44,7 +44,7 @@ That's why I made the following histogram:
 assets/interactive_dataviz/badaboom/fireballs/missing_locations.html
 --8<--
 
-Nevertheless, it can be noted that there are less and less detections made without localization.
+Nevertheless, it can be noted that there are fewer and fewer detections made without localization.
 It is therefore from the data with a geolocation that I made the following map.
 This map is interactive, by passing the mouse over the bubbles you can see the details for each impact.
 You can also zoom on the map to see more precisely some regions of the world.
@@ -57,7 +57,7 @@ The size of the bubbles corresponds to the impact energy of the fireball.
 assets/interactive_dataviz/badaboom/fireballs/map.html
 --8<--
 
-As a reminder, all the code needed to make these figures is available on my library [badaboom](https://github.com/vroger11/badaboom)).
+As a reminder, all the code needed to make these figures is available on my library [badaboom](https://github.com/vroger11/badaboom).
 
 I hope this will help/inspire some of you.
 In any case, I hope it was interesting.

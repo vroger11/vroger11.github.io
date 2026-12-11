@@ -11,7 +11,7 @@ excerpt: Ma seconde participation à l'évènement hackaviz proposé par l'assoc
 ---
 
 Dans ce nouvel article de blog, je vais vous présenter ma participation à l'[Hackaviz 2022](https://github.com/ToulouseDataViz/Hackaviz2022).
-L'Hackaviz est un concours organisé par l'association de visualisation de données nommée [Toulouse dataviz](https://toulouse-dataviz.fr/). Elle consiste à raconter une histoire en utilisant des données mises à disposition.
+L'Hackaviz est un concours organisé par l'association de visualisation de données nommée [Toulouse dataviz](https://toulouse-dataviz.fr/). Il consiste à raconter une histoire en utilisant des données mises à disposition.
 
 M'amusant à faire des visualisations de données sur mon temps libre, j'y ai donc participé en solo.
 Vous trouverez ma participation à l'année précédente [ici](../2021/09-19-hackaviz.md).
@@ -30,8 +30,8 @@ Ainsi j'ai réalisé un premier graphique (il est interactif vous pouvez utilise
 assets/interactive_dataviz/hackaviz2022/fr_bars.html
 --8<--
 
-On remarque ici l'effet de la covid car en 2020 il y a eu une baisse du nombre d'aides accordées (qui étaient à la hausse pour tous les types chaque année jusque là).
-Avec les spectacles vivants souffrent le plus, ceci est certainement lié aux confinements.
+On remarque ici l'effet de la covid car en 2020 il y a eu une baisse du nombre d'aides accordées (qui étaient à la hausse pour tous les types chaque année jusque-là).
+Les spectacles vivants souffrent le plus, ceci est certainement lié aux confinements.
 Suite à ce premier constat, j'ai voulu observer la répartition du nombre d'aides avec le graphique suivant (lui aussi interactif):
 
 --8<--
@@ -39,7 +39,7 @@ assets/interactive_dataviz/hackaviz2022/fr_areas.html
 --8<--
 
 Ainsi avec ce graphique on se rend compte que la répartition des financements est restée stable de 2016 à 2019 (indépendamment de l'augmentation du nombre d'aides allouées).
-Néanmoins pour l'année 2020 cette répartition a changé en la défaveur des diffusions de spectacle vivant et en faveur des financements de créations. Tandis que la proportion de financements pour l'éducation artistique et culturelle et la formation des artistes est restée stable.
+Néanmoins pour l'année 2020 cette répartition a changé en défaveur des diffusions de spectacle vivant et en faveur des financements de créations. Tandis que la proportion de financements pour l'éducation artistique et culturelle et la formation des artistes est restée stable.
 
 J’espère que cela aidera/inspirera certains d’entre vous.
 Dans tous les cas, j'espère que cela a été intéressant.

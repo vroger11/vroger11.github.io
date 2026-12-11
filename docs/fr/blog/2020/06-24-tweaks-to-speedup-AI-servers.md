@@ -6,23 +6,23 @@ tags:
     - Développement
 hide:
     - navigation
-excerpt: Cela va de la façon dont monter le disque de données, passant par la mise à jour de pilotes, puis changer la précision du modèle, pour terminer par les temps de compilation à l'aide d'astuces.
+excerpt: Cela va de la façon de monter le disque de données, passant par la mise à jour de pilotes, puis changer la précision du modèle, pour terminer par les temps de compilation à l'aide d'astuces.
 ---
 
 Lancer l'apprentissage d'un Réseau de neurones profonds peut prendre énormément de temps.
 En effet, il n'est pas impossible de nécessiter un mois pour apprendre un modèle de l'état de l'art (tout dépend du matériel à votre disposition).
-Dernièrement, j'ai cherché à accélérer les temps d'apprentissage de modèles basé sur des réseaux profonds vu que même 1% d'amélioration est toujours à prendre.
+Dernièrement, j'ai cherché à accélérer les temps d'apprentissage de modèles basés sur des réseaux profonds vu que même 1% d'amélioration est toujours à prendre.
 Dans cet article de blogue, je vais partager les configurations que j'effectue sur toutes les machines mises à ma disposition (basées sur Ubuntu).
 Ces configurations me permettent de gagner du temps et les voici.
 
 ## Monter le disque de données avec l'option noatime
 
 Cette astuce est la plus importante que j'ai trouvée.
-Par défaut, le système de fichier Linux utilise l'option atime.
+Par défaut, le système de fichiers Linux utilise l'option atime.
 Cette option consiste à écrire le dernier temps d'accès dans chaque fichier lu.
 Cela induit un haut usage d'entrées/sorties disque lorsque l'on apprend un modèle sur de larges bases de données avec une multitude de fichiers.
-Lors de mes expériences, je gagne environ 5% de temps de calcul sur un ensemble d'entrainement d'environ 30000 fichiers audios (durant moins de 10s chacun).
-Plus de fichiers résulteraient à de meilleurs gains.
+Lors de mes expériences, je gagne environ 5% de temps de calcul sur un ensemble d'entraînement d'environ 30000 fichiers audios (durant moins de 10s chacun).
+Plus de fichiers résulteraient en de meilleurs gains.
 Gardez à l'esprit qu'utiliser un manager de données de haute performance (tel que hdf5) est une bonne alternative à cette solution (et peut potentiellement obtenir de meilleures performances).
 
 Dans les prochaines sous-sections, je vais expliquer comment mettre l'option noatime sur un disque pour désactiver le comportement atime.
@@ -38,7 +38,7 @@ sudo lsblk -fm
 
 ### Vérifier si le disque est déjà monté
 
-Maintenant que nous avons l'UUID de notre disque, nous devons nous assurer qu'il ne soit pas déjà monté.
+Maintenant que nous avons l'UUID de notre disque, nous devons nous assurer qu'il n'est pas déjà monté.
 Pour cela, tapez la commande suivante:
 
 ```bash
@@ -56,7 +56,7 @@ umount <point d accès>
 
 ### Créer un point d'accès
 
-Avant de monter votre disque, vous devez créer dossier servant de point d'accès (ou utiliser un dossier déjà existant).
+Avant de monter votre disque, vous devez créer un dossier servant de point d'accès (ou utiliser un dossier déjà existant).
 Pour créer un dossier, tapez:
 
 ```bash
@@ -90,7 +90,7 @@ sudo mount <chemin absolu du point d accès>
 
 Une autre astuce que j'utilise est de toujours avoir les pilotes de la carte graphique à jour.
 Ainsi, je peux bénéficier des dernières optimisations.
-Depuis juillet 2019, Ubuntu offre l'accès aux derniers pilotes Nvidia pour leurs utilisateurs de version LTS (support à long terme).
+Depuis juillet 2019, Ubuntu offre l'accès aux derniers pilotes Nvidia pour ses utilisateurs de version LTS (support à long terme).
 
 Pour lister les pilotes disponibles, vous devez taper la commande suivante:
 
@@ -104,7 +104,7 @@ Ensuite, vous choisissez le dernier driver (disons le 560) et utilisez la comman
 sudo apt install nvidia-driver-560
 ```
 
-## Suivre les recommendations de votre librairie de deep learning
+## Suivre les recommandations de votre librairie de deep learning
 
 Il existe de nombreuses techniques pour optimiser le temps d'entraînement et d'inférence de vos modèles. Bien qu'il existe des techniques spécifiques à chaque librairie, beaucoup sont communes à PyTorch et TensorFlow.
 

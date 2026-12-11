@@ -33,7 +33,7 @@ inoremap <silent> <C-s> <C-O>:set spell!<cr>
 Une fois dans Neovim, appuyer sur Ctrl+S pour mettre en évidence les mots mal orthographiés.
 Il vous suffit de rappuyer sur Ctrl+S pour désactiver cette fonctionnalité.
 Pour avoir accès à une suggestion de mots, il vous faut appuyer Ctrl+X puis S lorsque vous êtes en mode insertion.
-En mode normal, taper `z=` lorsque le curseur est sur un mot surligné pour afficher la suggestion de mots
+En mode normal, taper `z=` lorsque le curseur est sur un mot surligné pour afficher la suggestion de mots.
 
 !!! info "Note"
     Je sais que ma configuration inhibe le signal utilisateur Ctrl+S et c'est justement mon objectif, car je veux éviter toute interruption lorsque je suis dans Neovim.
@@ -65,7 +65,7 @@ sudo apt -y install default-jre curl
 
 #### Ensuite, sur les deux distributions
 
-Les commandes qui suivent téléchargent LanguageTool et l'installe dans `/usr/local`:
+Les commandes qui suivent téléchargent LanguageTool et l'installent dans `/usr/local`:
 
 ```bash
 curl https://languagetool.org/download/LanguageTool-stable.zip > /tmp/LanguageTool-stable.zip
@@ -77,7 +77,7 @@ rm /tmp/LanguageTool-stable.zip
 ### Configuration de Neovim
 
 J'utilise le manager de plug-in [vim-plug](https://github.com/junegunn/vim-plug) pour Neovim.
-C'est pourquoi je vais utiliser ce manager pour installer [le plug-in de vigoux](https://github.com/vigoux/LanguageTool.nvim) (l'utilisation d'autre manager est possible).
+C'est pourquoi je vais utiliser ce manager pour installer [le plug-in de vigoux](https://github.com/vigoux/LanguageTool.nvim) (l'utilisation d'un autre manager est possible).
 Avant de continuer, je vous recommande d'utiliser une version récente de Neovim (&ge; 0.4.2) pour utiliser ce plug-in (puisqu'il utilise des changements récents faits dans Neovim).
 
 Dans votre `~/.config/nvim/init.vim` entre l'appel `call plug#begin(<plugging_folderpath>)` et l'appel `call plug#end()` vous devez rajouter les lignes suivantes:
@@ -102,7 +102,7 @@ Pour utiliser ce plug-in, vous devez faire un appel à lui dans vos documents en
 
 Ensuite, le plug-in propose les commandes suivantes:
 
-* `:LanguageToolCheck`: pour surligner les erreurs détectées, vous devez réutiliser cette commande lorsque vous changer votre code/texte.
+* `:LanguageToolCheck`: pour surligner les erreurs détectées, vous devez réutiliser cette commande lorsque vous changez votre code/texte.
 * `:LanguageToolSummary`: pour afficher des détails sur les mots surlignés dans une sous-fenêtre.
 * `:LanguageToolClear`: pour enlever les affichages de LanguageTool.
 

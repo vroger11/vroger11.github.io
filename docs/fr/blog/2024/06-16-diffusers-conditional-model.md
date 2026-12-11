@@ -9,7 +9,7 @@ tags:
     - Python
 hide:
   - navigation
-excerpt: Mon deuxième article sur la bibliothèque Diffuseurs. Ici, nous allons générer des images à l'aide d'un modèle conditionné utilisant des labels one-hot.
+excerpt: Mon deuxième article sur la bibliothèque Diffusers. Ici, nous allons générer des images à l'aide d'un modèle conditionné utilisant des labels one-hot.
 ---
 
 Suite à mon précédent billet sur la génération non conditionnelle à l'aide de la bibliothèque diffusers (lien [ici](06-02-diffusers-unconditional-model.md)), nous allons nous plonger dans la génération conditionnelle à l'aide de labels. Alors que de nombreux tutoriels et exemples se concentrent sur les modèles de diffusion guidés par le texte, dans cet article de blog, nous allons explorer l'utilisation de labels one-hot pour conditionner notre modèle de diffusion. Cette approche peut être particulièrement utile dans les scénarios où nous voulons générer des images basées sur des catégories discrètes plutôt que sur des descriptions textuelles.
@@ -47,7 +47,7 @@ noise_scheduler = DDPMScheduler(num_train_timesteps=200)
 ```
 
 Pour introduire des conditions avec un tel modèle, vous pouvez utiliser un bloc d'attention croisée, d'où l'utilisation de `"CrossAttnDownBlock2D"` et `"CrossAttnUpBlock2D"` dans notre `unet`.
-Maintenant, nous avons besoin d'un réseau pour intégrer nos labels dans l'espace latent désirée, ici nous prendrons le même réseau que dans le cours de deeplearning.ai :
+Maintenant, nous avons besoin d'un réseau pour intégrer nos labels dans l'espace latent désiré, ici nous prendrons le même réseau que dans le cours de deeplearning.ai :
 
 ```python
 class UnsqueezeLayer(nn.Module):
@@ -86,7 +86,7 @@ emb_net = CustomSequential(
 )
 ```
 
-Ici, nous avons créé une classe basé sur `nn.Sequential` pour avoir les propriétés `device` et `dtype` sur ce modèle (pour pouvoir l'utiliser dans notre pipeline final). Comme `UNet2DConditionModel` est conçu pour avoir des text embeddings de forme `[batch, sequence_length, feature_dim]`, notre `emb_net` se termine avec un squeeze pour avoir l'embedding de forme `[batch_size, 1, class_emb_size]`. Le fait de ne pas avoir de séquence dans nos labels, cela convient mieux à notre cas.
+Ici, nous avons créé une classe basée sur `nn.Sequential` pour avoir les propriétés `device` et `dtype` sur ce modèle (pour pouvoir l'utiliser dans notre pipeline final). Comme `UNet2DConditionModel` est conçu pour avoir des text embeddings de forme `[batch, sequence_length, feature_dim]`, notre `emb_net` se termine avec un squeeze pour avoir l'embedding de forme `[batch_size, 1, class_emb_size]`. Le fait de ne pas avoir de séquence dans nos labels, cela convient mieux à notre cas.
 
 ## Entraîner le modèle
 
@@ -205,7 +205,7 @@ class ConditionalDDPMPipeline(DDPMPipeline):
 
         Args :
             class_label (list[list[float]]) :
-                liste de labels onne-hot. len(class_label) représente le nombre d'exemples à générer.
+                liste de labels one-hot. len(class_label) représente le nombre d'exemples à générer.
             generator (`torch.Generator`, *optionnel*) :
                 Un [`torch.Generator`](https://pytorch.org/docs/stable/generated/torch.Generator.html) pour rendre la génération déterministe.
             num_inference_steps (`int`, *optionnel*, par défaut 1000) :

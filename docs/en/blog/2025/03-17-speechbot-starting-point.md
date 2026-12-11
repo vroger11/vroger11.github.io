@@ -125,7 +125,7 @@ For the TTS model, I selected a tiny version of [tiny TTS-parler](https://huggin
 ## What is coming next
 
 The next post in this series will be on how to improve performance, so stay tuned (you can follow my RSS feed or follow me on [LinkedIn](https://www.linkedin.com/in/vroger11/)).
-I hope you enjoyed it, any feedback is welcome.
+I hope you enjoyed it; any feedback is welcome.
 
 See you next,
 

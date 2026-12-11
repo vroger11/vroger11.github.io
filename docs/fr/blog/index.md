@@ -29,7 +29,7 @@ Vous pouvez également rechercher un article par son tag ou utiliser les catégo
     Pendant mon doctorat, j'ai réalisé une enquête sur les techniques de few-shot pour le traitement audio. [Consultez-la ici](2020/03-11-survey.md).
 
 === ":material-robot: Automatisation"
-    J'ai écrit plusieurs articles sur l'automatisation de diverses tâches pendant le développement de solutions. Voici quelques uns :
+    J'ai écrit plusieurs articles sur l'automatisation de diverses tâches pendant le développement de solutions. Voici quelques-uns :
 
     - [Des builds Docker efficaces avec uv](2025/10-02-efficient-dockerfile-with-uv.md), pour accélérer et simplifier la gestion des dépendances Python dans Docker.
     - [Sauvegarder vos identifiants Git](2019/09-09-save-git-credentials.md) pour éviter de retaper votre mot de passe à chaque fois.

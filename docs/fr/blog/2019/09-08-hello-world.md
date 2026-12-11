@@ -14,9 +14,9 @@ excerpt: Présentation d'un jeune thésard.
 Ceci est mon premier article de blog pour me présenter et parler du contenu de ce blog.
 
 Je m'appelle Vincent, je suis un étudiant en thèse à l'IRIT (laboratoire d'informatique de Toulouse) au moment où j'écris ces lignes.
-J'utilise les techniques d'apprentissage par réseaux profonds sur des signaux de paroles dans un contexte où j'ai très peu de données de disponibles.
+J'utilise les techniques d'apprentissage par réseaux profonds sur des signaux de paroles dans un contexte où j'ai très peu de données disponibles.
 Dans mon blogue, je partage mes lectures, papiers, astuces sur l'apprentissage, programmation (j'utilise principalement Python, LaTeX et le Markdown) et l'environnement Linux en général.
 
-Restez donc à l'affut, j'espère que ce blog aidera mes lecteurs.
+Restez donc à l'affût, j'espère que ce blog aidera mes lecteurs.
 
 À bientôt, Vincent.

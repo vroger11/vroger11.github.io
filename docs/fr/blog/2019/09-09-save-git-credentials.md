@@ -19,7 +19,7 @@ Les sauvegarder vous permet d'éviter de les taper lorsqu'ils sont requis (princ
 
 ## Pourquoi sauver ces identifiants?
 
-L'utilisation de clés SSH ou même GPG est disponible sur la plupart des serveurs git (tel GitLab ou même sur GitHub).
+L'utilisation de clés SSH ou même GPG est disponible sur la plupart des serveurs git (tel que GitLab ou même sur GitHub).
 Cela permet également de se connecter sans taper son nom d'utilisateur et son mot de passe.
 
 Certains sites internet ne supportent pas cette fonctionnalité (les serveurs git d'overleaf par exemple).
@@ -41,7 +41,7 @@ Les prochaines fois, ils seront remplis automatiquement.
 
 Pour des raisons de sécurité (surtout si vous n'êtes pas sur votre ordinateur personnel), il est préférable de sauvegarder vos identifiants pour un temps limité.
 Disons qu'un délai de 4 heures vous semble approprié.
-Il vous suffit donc taper cette commande:
+Il vous suffit donc de taper cette commande:
 
 ```bash
 git config --global credential.helper 'cache --timeout 14400'

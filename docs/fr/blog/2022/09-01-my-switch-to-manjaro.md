@@ -63,7 +63,7 @@ Dans les deux sous-sections restantes, j'expose un retour plus détaillé en lis
 
 - Certaines mises à jour peuvent casser certains de vos fichiers de configuration (car le format peut changer avec les nouvelles versions majeures). Cela peut se produire entre chaque mise à jour de Kubuntu LTS, mais maintenant que je suis sur une distribution basée sur Arch, cela peut se produire à chaque mise à jour (pour chaque configuration spécifique que vous définissez sur votre système). En pratique, cela ne m'est arrivé qu'une fois à cause d'une mise à jour de gnome-keyring (dont j'espère pouvoir me débarrasser avec plasma 5.26, car kwallet implémentera les protocoles manquants gérés par gnome-keyring). Une bonne habitude pour résoudre ce genre de problèmes est de suivre le [flux officiel des versions de Manjaro (c'est un flux RSS)](https://forum.manjaro.org/c/announcements/stable-updates/12). Là, ils décrivent les mises à jour avec les problèmes possibles et la plupart du temps des solutions pour les résoudre. Comme chaque version est associée à un post sur le forum de Manjaro, vous pouvez demander de l'aide à la communauté (s'il n'y a pas encore de solution 😄).
 
-- Vous ne pouvez pas utiliser discover pour installer et mettre à jour pour les nouvelles applications. J'étais habitué à cet outil, et cela s'intègre bien dans l'environnement KDE. Mais sur les systèmes basés sur Arch, son utilisation peut casser votre système. Heureusement, il existe un gestionnaire similaire sur Manjaro qui répond à tous mes besoins (recherche d'applications, de paquets et gestion des flatpaks). Sauf qu'il utilise une interface utilisateur gtk au lieu d'une interface qt, donc c'est un problème mineur.
+- Vous ne pouvez pas utiliser discover pour installer et mettre à jour les nouvelles applications. J'étais habitué à cet outil, et cela s'intègre bien dans l'environnement KDE. Mais sur les systèmes basés sur Arch, son utilisation peut casser votre système. Heureusement, il existe un gestionnaire similaire sur Manjaro qui répond à tous mes besoins (recherche d'applications, de paquets et gestion des flatpaks). Sauf qu'il utilise une interface utilisateur gtk au lieu d'une interface qt, donc c'est un problème mineur.
 
 ## Problèmes rencontrés et solutions
 
@@ -100,7 +100,7 @@ Au moment où j'écris ces lignes, nous devons d'abord supprimer `plasma-pa` pou
 
 Puis redémarrez votre ordinateur et c'est fait. Toutes les applications utilisant précédemment pulseaudio devraient fonctionner avec une meilleure latence et en utilisant de meilleurs codecs 😄.
 
-### Adresser les lags des périphériques Bluetooth tel que les lags de souris Bluetooth
+### Adresser les lags des périphériques Bluetooth tels que les lags de souris Bluetooth
 
 Tout d'abord, si vous utilisez TLP, désactivez la fonction powersave pour votre périphérique à l'aide de tlpui (regardez la liste USB_DENYLIST pour ajouter votre récepteur Bluetooth). Ensuite, pour résoudre ce problème, nous allons définir un service qui réduit la latence Bluetooth au niveau du noyau Linux pour tous les périphériques. Enfin, nous aborderons les codecs Bluetooth pour les haut-parleurs et leurs interférences avec les autres périphériques Bluetooth.
 
@@ -143,7 +143,7 @@ sudo systemctl enable fix-mouse-lag.service --now
 
 #### Sélection d'un codec Bluetooth pour mon casque audio
 
-Je possède un Bose QC 35 II, et sur le papier il ne peut être utilisé qu'avec les codecs HSP/HFC, AAC et SBC. Le premier étant un codec de basse qualité qui permet d'utiliser le microphone du casque audio, et les derniers sont réservés à une sortie audio de haute qualité. Avec mes tests, j'ai découvert qu'il peut aussi gérer le codec SBC XQ (qui est un meilleur codec comparé à AAC et SBC, voir [ce lien](http://soundexpert.org/articles/-/blogs/audio-quality-of-sbc-xq-bluetooth-audio-codec) pour plus de détails).
+Je possède un Bose QC 35 II, et sur le papier il ne peut être utilisé qu'avec les codecs HSP/HFC, AAC et SBC. Le premier est un codec de basse qualité qui permet d'utiliser le microphone du casque audio, et les derniers sont réservés à une sortie audio de haute qualité. Avec mes tests, j'ai découvert qu'il peut aussi gérer le codec SBC XQ (qui est un meilleur codec comparé à AAC et SBC, voir [ce lien](http://soundexpert.org/articles/-/blogs/audio-quality-of-sbc-xq-bluetooth-audio-codec) pour plus de détails).
 
 J'ai testé ces trois codecs de haute qualité avec une Logitech MX Vertical et j'ai constaté que si les codecs SBC et SBC XQ ne perturbent pas la connexion de ma souris, le codec AAC, lui, le fait. Pipewire utilise le codec AAC par défaut, car Bose le recommande pour ce casque[^1]. Pour modifier ce comportement, nous devons éditer le fichier `/usr/share/pipewire/media-session.d/bluez-monitor.conf`.
 J'y ai décommenté la ligne `bluez5.enable-sbc-xq = true` et spécifié les `bluez5.codecs` comme suit :
@@ -156,7 +156,7 @@ J'ai donc supprimé la capacité SBC et AAC de Pipewire pour être sûr qu'il n'
 
 ### Corriger le bug des thèmes ne fonctionnant pas avec les applications flatpak
 
-La plupart des applications flatpak n'auront pas leur thème suivant celui du système sur Manjaro KDE. En particulier les applications gtk et electron. Si ce problème n'est pas traité en amont sur Arch, les développeurs de Manjaro ne le corrigeront pas (voir mes sources pour plus de détails). Pour résoudre ce problème, nous devons taper les commandes suivantes :
+La plupart des applications flatpak ne suivront pas le thème du système sur Manjaro KDE. En particulier les applications gtk et electron. Si ce problème n'est pas traité en amont sur Arch, les développeurs de Manjaro ne le corrigeront pas (voir mes sources pour plus de détails). Pour résoudre ce problème, nous devons taper les commandes suivantes :
 
 ```bash
 flatpak override --filesystem=xdg-config/gtk-3.0:ro

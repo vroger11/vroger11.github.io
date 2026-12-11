@@ -8,7 +8,7 @@ tags:
     - Visualisations
 hide:
   - navigation
-excerpt: Mes visualisations du plus grand tournoi d'age of empires 2. Avec une cagnotte de 200 000$ et organisé par Red Bull.
+excerpt: Mes visualisations du plus grand tournoi d'Age of Empires 2. Avec une cagnotte de 200 000 $ et organisé par Red Bull.
 ---
 
 Pendant mon temps libre, je joue à Age of Empires 2 (le jeu vidéo de mon enfance).

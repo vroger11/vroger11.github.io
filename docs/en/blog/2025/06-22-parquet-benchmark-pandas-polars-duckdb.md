@@ -144,7 +144,7 @@ DuckDB, in contrast, is significantly faster here.
 
 ### Memory Usage
 
-Here we measure how many RAM is needed to hold the data into RAM. Don't forget libraries can use more RAM to create the representation of all dataset (which is clearly a problem for DuckDB).
+Here we measure how much RAM is needed to hold the data in RAM. Don't forget libraries can use more RAM to create the representation of the whole dataset (which is clearly a problem for DuckDB).
 
 Here we measure how much RAM is required to hold the dataset once fully loaded in memory.
 Note that during the loading process, some libraries allocate additional temporary memory to build their internal representation (this memory is released afterward).

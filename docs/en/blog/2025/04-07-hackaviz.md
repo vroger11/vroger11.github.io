@@ -1,18 +1,18 @@
 ---
 comments: true
-title:  "My participation to Hackaviz"
+title:  "My participation in Hackaviz"
 date:   2025-04-07
 tags:
     - Development
-    - Data Vizualization
+    - Data Visualization
     - Python
 hide:
     - navigation
-excerpt: My participation to the 2025 hackaviz competition.
+excerpt: My participation in the 2025 hackaviz competition.
 ---
 
 Hackaviz is an annual open data visualization challenge hosted by Toulouse DataViz.
-I participated to this 2025 edition.
+I participated in this 2025 edition.
 It is organized by the awesome folks at **Toulouse DataViz**.
 Given the data from the competition, I created an interactive tool to explore water levels and rainfall in the Toulouse region.
 Here’s a breakdown of the steps I took to create the visualization.
@@ -35,7 +35,7 @@ Like most data science projects, it all started with some basic yet important st
 
 ## 🚀 The Final App
 
-My app is named Toulouse Water level & Rainfall Explorer. The goal to help users understand how water levels and rainfall interact in Toulouse using real open data. Here are a few links to my creation:
+My app is named Toulouse Water level & Rainfall Explorer. The goal is to help users understand how water levels and rainfall interact in Toulouse using real open data. Here are a few links to my creation:
 
 - [Live app](https://vroger11-hackaviz-2025.streamlit.app/)
 - [Source code](https://github.com/vroger11/hackaviz-2025)
@@ -43,7 +43,7 @@ My app is named Toulouse Water level & Rainfall Explorer. The goal to help users
 
 The visualization is composed of two plots, a water level linechart and the associated rainfall map.
 With the first graph, you can select a range of points to filter the dates used for the rainfall map.
-Also, you can use filter from the sidebar to select a date range for the water level observations in Toulouse and adjust the top N rainfall stations to display on the map.
+Also, you can use the filter from the sidebar to select a date range for the water level observations in Toulouse and adjust the top N rainfall stations to display on the map.
 
 ## 🧠 Lessons & Learnings
 
@@ -51,14 +51,14 @@ Things I am happy with:
 
 - avoided classic errors with outliers of the data.
 - delivered a working and interactive app.
-- my solution can handle many point (nearly 150 years of data can be shown on my first plot).
+- my solution can handle many points (nearly 150 years of data can be shown on my first plot).
 - done and learned how to do interaction between two Plotly plots in a Streamlit app (completed my personal goal).
 
 Things I can improve:
 
-- my capacity to create more appealing visualizations (using better visual elements and improve the design).
+- my capacity to create more appealing visualizations (using better visual elements and improving the design).
 - as many data dates were missing for the rainfall, I could color the first graph points with blue for rainfall data available and stay in grey otherwise (instead of acceleration).
-- create a multi-langue version.
+- create a multi-language version.
 
 A big thanks to the **Toulouse DataViz** association for organizing Hackaviz 2025 and providing such rich datasets.
 Hackaviz was a great opportunity to engage with real-world data and explore new visualization ideas.

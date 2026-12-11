@@ -19,7 +19,7 @@ De plus, le code de Zotero est ouvert et est développé par une organisation in
 
 Zotero n'est pas disponible dans les dépôts d'Ubuntu.
 Pour installer Zotero, j'utilise [Flatpak](https://www.flatpak.org/).
-Cela permet la mise à jour automatique d'applications à l'origine non disponible sous Ubuntu.
+Cela permet la mise à jour automatique d'applications à l'origine non disponibles sous Ubuntu.
 
 J'utilise le dépôt [Flathub](https://flathub.org/) avec flatpak, pour le mettre en place vous devez taper:
 
@@ -66,11 +66,11 @@ Le téléchargement d'informations peut être modifié à tout moment si quelque
 Avant de générer votre fichier BibTeX, vous pouvez personnaliser le format des clés de citations que vous utiliserez dans votre fichier TeX.
 Pour effectuer cette personnalisation, allez dans le menu BibTeX: Edit -> Preferences -> l'onglet Better BibTeX.
 J'utilise le format par défaut des clés (car il me convient): `[auth:lower][shorttitle3_3][year]`.
-Cela correspond au premier auteur (en minuscule), suivis du titre de l'article (tronqué) et l'année de publication.
+Cela correspond au premier auteur (en minuscule), suivi du titre de l'article (tronqué) et de l'année de publication.
 Si vous voulez modifier ce format, je vous conseille de faire un tour sur la documentation officielle se trouvant [ici](https://retorque.re/zotero-better-bibtex/citing/).
 
-Après avoir fait cela, n'oubliez pas de rafraichir les clés de citations pour chaque élément de votre collection (ce n'est pas fait automatiquement, mais la combinaison de touches Ctrl+A est votre amie).
-Même si vous voulez garder le format par défaut des clés de citations de Better BibTeX, vous devez rafraichir ces clés.
+Après avoir fait cela, n'oubliez pas de rafraîchir les clés de citations pour chaque élément de votre collection (ce n'est pas fait automatiquement, mais la combinaison de touches Ctrl+A est votre amie).
+Même si vous voulez garder le format par défaut des clés de citations de Better BibTeX, vous devez rafraîchir ces clés.
 Du moins une fois après l'installation de l'extension, sinon Zotero gardera son format par défaut avec des underscores (qu'il vaut mieux éviter avec LaTeX).
 
 <figure markdown="span">

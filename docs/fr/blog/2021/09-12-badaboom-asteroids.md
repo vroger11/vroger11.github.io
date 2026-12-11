@@ -7,7 +7,7 @@ tags:
     - Visualisations
 hide:
     - navigation
-excerpt: Mes premières visualisations utilisant les données d'astéroïdes fournis par la NASA (base ‘Asteroids - NeoWs’).
+excerpt: Mes premières visualisations utilisant les données d'astéroïdes fournies par la NASA (base ‘Asteroids - NeoWs’).
 ---
 
 Dans ce nouvel article de blog, je vais vous présenter un petit projet que j'ai réalisé dernièrement.
@@ -17,7 +17,7 @@ Cette base est focalisée sur les astéroïdes passant près de la planète Terr
 Dans cette base, le point le plus proche d'un astéroïde passant auprès de la Terre représente un évènement.
 
 J'ai donc réalisé un dépôt nommé [badaboom](https://github.com/vroger11/badaboom). Ce dernier contient un parseur (extracteur de données) et un programme permettant de réaliser quelques figures et statistiques.
-Dans cet article de blog, je vais détailler les premiers résultats que j'ai obtenus (et mettrais à jour ce post en fonction de mes avancées).
+Dans cet article de blog, je vais détailler les premiers résultats que j'ai obtenus (et mettrai à jour ce post en fonction de mes avancées).
 
 !!!info "Note"
     Vous pouvez recréer tous les graphiques avec des informations mises à jour. Pour cela, vous pouvez consulter le projet sur GitHub à [badaboom](https://github.com/vroger11/badaboom). J'utilise également ce dépôt comme modèle pour mes projets Python. N'hésitez pas à y jeter un œil et à me faire part de vos suggestions pour l'améliorer !
@@ -41,7 +41,7 @@ Avant de commencer, voici les 10 plus grands astéroïdes pour les années entre
 |                     2001980 | 1980 Tezcatlipoca (1950 LA) |                  4.61907 |                  10.3286 |                  13.8  | <https://ssd.jpl.nasa.gov/sbdb.cgi?sstr=2001980> |
 |                     2005587 | 5587 (1990 SB)              |                  4.57673 |                  10.2339 |                  13.82 | <https://ssd.jpl.nasa.gov/sbdb.cgi?sstr=2005587> |
 
-Ainsi, on s'aperçoit que des astéroïdes gigantesques passent au-dessus notre tête sans même que l'on ne s'en rende compte !
+Ainsi, on s'aperçoit que des astéroïdes gigantesques passent au-dessus de notre tête sans même que l'on ne s'en rende compte !
 Certains d'entre vous remarqueront que certains noms d'astéroïdes leur sont familiers (surtout si vous regardez la série The Expanse).
 
 Maintenant regardons le nombre d'astéroïdes nous visitant par mois (la figure est interactive n'hésitez pas à passer votre souris sur les barres):
@@ -52,8 +52,8 @@ assets/interactive_dataviz/badaboom/asteroids/fig1.html
 
 En voyant ce graphique on peut en tirer les points suivants:
 
-- Plus les années passent et plus on observe d'astéroïdes (surement lié à une amélioration de nos observatoires, même si plus d'astéroïdes peuvent nous croiser ces dernières années).
-- Le nombre de passages prévus d'astéroïdes est plus faible que ces 5 dernières années. Cela est peut-être dû au fait que les efforts sont mis sur les astéroïdes les plus gros (voir la figure suivante qui peut laisser penser cette ceci).
+- Plus les années passent et plus on observe d'astéroïdes (sûrement lié à une amélioration de nos observatoires, même si plus d'astéroïdes peuvent nous croiser ces dernières années).
+- Le nombre de passages prévus d'astéroïdes est plus faible que ces 5 dernières années. Cela est peut-être dû au fait que les efforts sont mis sur les astéroïdes les plus gros (voir la figure suivante qui peut laisser penser ceci).
 - Les astéroïdes ne font en général pas plus d'un passage par an.
 
 Allons maintenant plus en détail avec la figure suivante (elle aussi interactive):
@@ -62,15 +62,15 @@ Allons maintenant plus en détail avec la figure suivante (elle aussi interactiv
 assets/interactive_dataviz/badaboom/asteroids/fig2.html
 --8<--
 
-Les catégories d'astéroïdes sont complètements arbitraires. C'est surtout que j'arrive à me visualiser ces différentes tailles avec ces catégories.
-On remarque que l'on détecte de plus en plus d'astéroïdes dont la taille est inférieure à 500m. Tandis que lorsque l'on regarde les prévisions on s'aperçoit que le nombre prévu est bien moindre. Surement parce que les plus gros astéroïdes sont prioritaires pour la surveillance autour de notre planète.
+Les catégories d'astéroïdes sont complètement arbitraires. C'est surtout que j'arrive à me visualiser ces différentes tailles avec ces catégories.
+On remarque que l'on détecte de plus en plus d'astéroïdes dont la taille est inférieure à 500m. Tandis que lorsque l'on regarde les prévisions on s'aperçoit que le nombre prévu est bien moindre. Sûrement parce que les plus gros astéroïdes sont prioritaires pour la surveillance autour de notre planète.
 
 En addition à ce graphique, j'ai calculé les nombres suivants:
 
 - Astéroïde unique rencontré et observé de 1980 à 2021-09-10 : 25810
 - Astéroïde unique dont la rencontre est prévue entre 2021-09-10 et 2030 : 11211
 
-Il y a malgré tout pas mal de visites de prévues, en espérant que les plus gros n'entrent pas en contact (pour les plus anxieux, ce n'est pas au programme).
+Il y a malgré tout pas mal de visites prévues, en espérant que les plus gros n'entrent pas en contact (pour les plus anxieux, ce n'est pas au programme).
 
 Voilà, c'est tout pour aujourd'hui, j'ai réalisé ce projet pour ma curiosité et je me suis dit que je pouvais vous le partager.
 

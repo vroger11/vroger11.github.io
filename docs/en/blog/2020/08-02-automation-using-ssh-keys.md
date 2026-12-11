@@ -10,7 +10,7 @@ excerpt: To push/pull to your GitHub/GitLab account and to connect to other remo
 ---
 
 I started my blog with a post telling you how to let Git remember your credentials for websites not supporting ssh keys (the post is [here](../2019/09-09-save-git-credentials.md) for those interested).
-In that day, I was struggling with Overleaf Git servers that do not support ssh keys (and still does not at the moment I am writing).
+At that time, I was struggling with Overleaf Git servers that do not support ssh keys (and still do not at the moment I am writing).
 It helped me for this case.
 Nevertheless, it is only compatible with Git servers and is not the best way to automatize your identifications (at least in my point of view).
 Today we will see how to use ssh keys to automatize many login steps.
@@ -49,7 +49,7 @@ ssh-keygen -t rsa -b 4096 -C "your_email@example.com"
 Then, follow the instructions.
 You can let the default key path if you do not have a default pair of keys.
 You will also set a password to unlock your private key, be sure to remember it.
-**Be careful to not revel your private key (the `id_rsa` file) in any case.**
+**Be careful to not reveal your private key (the `id_rsa` file) in any case.**
 
 ### Start ssh-agent and add your private key
 
@@ -111,7 +111,7 @@ The next subsection will be about testing this configuration without modifying y
 ### Test your configuration
 
 To test your new configuration on your Git server, you can use the ssh protocol.
-It will avoid doing modifications to one of your Git repository.
+It will avoid doing modifications to one of your Git repositories.
 The next subsections show you how to do it for different Git servers.
 
 #### GitHub
@@ -154,7 +154,7 @@ For the next step, type the following command and **check the remember checkbox*
 ~/.config/autostart-scripts/ssh-add.sh
 ```
 
-It will let the KDE wallet retain the password for your private key and unlocks it after each login.
+It will let the KDE wallet retain the password for your private key and unlock it after each login.
 
 ## Keeping ssh-agent identities on Manjaro after a reboot
 

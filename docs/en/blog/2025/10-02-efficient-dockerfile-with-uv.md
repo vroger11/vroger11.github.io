@@ -26,10 +26,10 @@ This is not a tutorial on uv nor docker. If you need one, you can start with the
 
 `uv` is designed to be **fast, modern, and drop-in compatible** with existing Python workflows.
 It is written in Rust for performance (compared to `poetry` which is written in Python).
-It installs dependencies from `pyproject.toml` and `uv.lock` which replaces the need of `pip`, `pip-tools`, and `virtualenv`.
+It installs dependencies from `pyproject.toml` and `uv.lock` which replaces the need for `pip`, `pip-tools`, and `virtualenv`.
 
 It is available as a static binary or via install script and produces deterministic builds.
-Compared to `poetry`, `uv` it is ultra fast (more than 5x faster on my projects) and this made me migrate all my projects to `uv`.
+Compared to `poetry`, `uv` is ultra fast (more than 5x faster on my projects) and this made me migrate all my projects to `uv`.
 
 ## Using an official uv image
 
@@ -37,7 +37,7 @@ Astral provides official `uv` base images for `python:slim`, `debian:bookworm-sl
 See the official docs here for the list of official docker images:
 🔗 [https://docs.astral.sh/uv/guides/integration/docker/#using-the-official-docker-image](https://docs.astral.sh/uv/guides/integration/docker/#using-the-official-docker-image)
 
-Once you found the one fitting your needs, you can use it as follows:
+Once you have found the one fitting your needs, you can use it as follows:
 
 ```dockerfile
 FROM astralsh/uv:latest
@@ -93,9 +93,9 @@ CMD uv run python main.py
 
 In this example we:
 
-* Forced `uv` to compile into bytecode when syncing which speedup startup at the cost of a slightly bigger image.
+* Forced `uv` to compile into bytecode when syncing which speeds up startup at the cost of a slightly bigger image.
 * Used `uv sync --no-dev --frozen` for reproducible, production-grade builds.
-* Avoids reinstalling dependencies unless `pyproject.toml` or `uv.lock` and `.python-version` changes.
+* Avoids reinstalling dependencies unless `pyproject.toml` or `uv.lock` or `.python-version` changes.
 * Avoided installing any system-wide Python. Only the required Python in our uv venv will be installed.
 * Used a workspace folder for all copied codes and the venv created for uv (to keep things well separated).
 
@@ -142,7 +142,7 @@ Using `uv` in your Docker builds provides:
 
 Whether you're working locally or deploying to a cloud platform, `uv` streamlines Python environments with simplicity and speed.
 
-As a best practice add `.venv` to your `.dockerignore` file it will save you time in debugging the wrong environment.
+As a best practice, add `.venv` to your `.dockerignore` file; it will save you time in debugging the wrong environment.
 It can happen by mistake  using `COPY . /workspace` which you should also avoid.
 
 ---

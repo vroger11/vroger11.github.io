@@ -57,7 +57,7 @@ Malgré le fait que la classe non-humaine soit l'une des plus fréquentes dans n
 
 ### Analyse de la classe non-humaine
 
-Un défi majeur pour notre modèle est la classe non-humaine, qui inclut fréquemment des images mal définis. Pour illustrer ce problème, examinons d'abord les images non-humaines d'origine :
+Un défi majeur pour notre modèle est la classe non-humaine, qui inclut fréquemment des images mal définies. Pour illustrer ce problème, examinons d'abord les images non-humaines d'origine :
 
 ![Vue d'ensemble de la classe non-humaine](../../../assets/images/diffusers/tutorial_3_non-human_overview_with_bad.png)
 
@@ -116,7 +116,7 @@ On pense souvent qu'ajouter des couches et des paramètres supplémentaires amé
 
 ### Échauffement du réseau conditionnel
 
-Pour renforcer la concordance du résultat conditionné, nous utilisons une stratégie d'échauffement pour le réseau conditionnel. Mais, cela entraine un sur apprentissage de l'UNet sur la vérité terrain. Pour solutionner ce problème, après avoir gelé les paramètres du réseau conditionnel, nous appliquons un masquage aléatoire des étiquettes (contexte) en utilisant une distribution de Bernoulli. Cette approche stabilise le processus d'entraînement et aide à éviter que le UNet ne surapprenne au réseau conditionnel.
+Pour renforcer la concordance du résultat conditionné, nous utilisons une stratégie d'échauffement pour le réseau conditionnel. Mais, cela entraîne un surapprentissage de l'UNet sur la vérité terrain. Pour solutionner ce problème, après avoir gelé les paramètres du réseau conditionnel, nous appliquons un masquage aléatoire des étiquettes (contexte) en utilisant une distribution de Bernoulli. Cette approche stabilise le processus d'entraînement et aide à éviter que le UNet ne surapprenne au réseau conditionnel.
 
 J'ai choisi une valeur d'échauffement arbitraire de 80 à des fins de démonstration dans ce tutoriel. Cela peut ne pas être la valeur optimale pour tous les scénarios. Dans des applications réelles, il est conseillé de surveiller les performances du modèle et d'ajuster l'étape d'échauffement en conséquence pour déterminer le meilleur moment pour geler le réseau conditionnel.
 
@@ -219,7 +219,7 @@ Pour configurer cela, nous devons modifier une importation :
 from torch.optim import AdamW
 ```
 
-De plus, il est nécessaire de changez la création de l'optimiseur en utilisant un `weight_decay`. Ici, j'ai choisi une valeur arbitraire qui fonctionne bien dans la plupart des cas mais qui mérite d'être sélectionnée plus soigneusement si vous avez les capacités de calcul :
+De plus, il est nécessaire de changer la création de l'optimiseur en utilisant un `weight_decay`. Ici, j'ai choisi une valeur arbitraire qui fonctionne bien dans la plupart des cas mais qui mérite d'être sélectionnée plus soigneusement si vous avez les capacités de calcul :
 
 ```python
 optimizer = AdamW(chain(unet.parameters(), emb_net.parameters()), lr=lr, weight_decay=1e-4)
@@ -361,7 +361,7 @@ Avec les modifications mentionnées, nous avons augmenté le nombre d'époques d
 
 #### Torch compile
 
-Pour accélérer l'entraînement, nous utilisions déjà la précision mixet. Néanmoin, nous pouvons faire mieux en utilisant `torch.compile`. Ceci nous permet de réduire de 30 % le temps d'entraînement. Notez que `torch.compile` n'a pas été utilisé pour le pipeline final, car nous avons nécessité un seul forward pour l'évaluation. Cependant, `torch.compile` offre des avantages significatifs en matière d'efficacité pour la mise en production des modèles.
+Pour accélérer l'entraînement, nous utilisions déjà la précision mixte. Néanmoins, nous pouvons faire mieux en utilisant `torch.compile`. Ceci nous permet de réduire de 30 % le temps d'entraînement. Notez que `torch.compile` n'a pas été utilisé pour le pipeline final, car nous avons nécessité un seul forward pour l'évaluation. Cependant, `torch.compile` offre des avantages significatifs en matière d'efficacité pour la mise en production des modèles.
 
 Pour compiler nos réseaux, nous devons ajouter les lignes suivantes :
 

@@ -17,9 +17,9 @@ excerpt: Library developed in Python and oriented to be used with Pytorch.
 Today, I released an early version of the library I am working on:
 It is called [Audio Loader](https://github.com/vroger11/audio_loader) and it loads audio batches (with features and ground truth) for deep learning libraries such as PyTorch or TensorFlow.
 
-For now, it is only an early work and have basic mechanisms implemented such as:
+For now, it is only an early work and has basic mechanisms implemented such as:
 
-- PyTorch bindings (basic one that fill all RAM and designed for windowed sampler).
+- PyTorch bindings (basic one that fills all RAM and designed for windowed sampler).
 - Ground truth generic loader, with TIMIT example and C2SI example.
 - Generic samplers (loading using windows or use the full files).
 - Basic features using [librosa](https://librosa.github.io/librosa/) framework (only raw audio and MFCC for now).

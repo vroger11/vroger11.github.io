@@ -44,7 +44,7 @@ Environment="OLLAMA_CONTEXT_LENGTH=256000"
 ```
 
 !!! note "Note"
-    La valeur de `OLLAMA_CONTEXT_LENGTH` doit être ajustée en fonction de votre mémoire disponible. Par exemple, si vous avez un GPU avec 4 Go de VRAM, j'ai constaté qu'une limite de 64k semble etre le maximum. Toutefois, c'est toujours une valeur meilleure que le défaut de 4k et permet aux outils agentiques comme Hermes, VS Code et OpenCode de fonctionner nettement mieux.
+    La valeur de `OLLAMA_CONTEXT_LENGTH` doit être ajustée en fonction de votre mémoire disponible. Par exemple, si vous avez un GPU avec 4 Go de VRAM, j'ai constaté qu'une limite de 64k semble être le maximum. Toutefois, c'est toujours une valeur meilleure que le défaut de 4k et permet aux outils agentiques comme Hermes, VS Code et OpenCode de fonctionner nettement mieux.
 
 Après avoir enregistré le fichier, rechargez le démon systemd et redémarrez Ollama :
 

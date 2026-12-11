@@ -3,7 +3,7 @@ comments: true
 title:  "Migration de ce site web vers MkDocs"
 date:   2024-09-25
 tags:
-    - Dévelopement
+    - Développement
 hide:
     - navigation
 excerpt:
@@ -42,7 +42,7 @@ Jekyll dispose d'un écosystème riche en plugins spécialement conçus pour les
 ### Flexibilité limitée des thèmes
 
 MkDocs est plus rigide en termes de personnalisation des thèmes par rapport à Jekyll. Bien que le thème Material soit agréable visuellement, il ne permet pas le même niveau de personnalisation que les thèmes Jekyll sans plonger dans le CSS personnalisé.
-Cela est un gros avantage pour moi, car j'ai passé trop de temps à modifier le thème par défaut de Jekyll, pour un résultat quelque peu moyen.
+Cela est un gros inconvénient pour moi, car j'ai passé trop de temps à modifier le thème par défaut de Jekyll, pour un résultat quelque peu moyen.
 
 ## Giscus au lieu de Disqus
 

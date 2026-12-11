@@ -7,7 +7,7 @@ tags:
     - Writing
 hide:
     - navigation
-excerpt: In my go-to text editor for terminal.
+excerpt: My go-to text editor for the terminal.
 ---
 
 Neovim is a text editor designed to be able to use either a command-line interface or a graphical user interface.
@@ -40,12 +40,12 @@ In Normal mode press `z=` to see the word suggestions.
 ## Grammar Checking
 
 To check my writing I use [LanguageTool](https://www.languagetool.org/) suite.
-It is available for free, have an offline mode using its open-source software (it is the main reason I'm using it).
+It is available for free, has an offline mode using its open-source software (it is the main reason I'm using it).
 Here I will help you to install it and how to use it with Neovim.
 
 ### LanguageTool installation
 
-LanguageTool requires java runtime.
+LanguageTool requires a java runtime.
 Here I will install OpenJDK and curl:
 
 #### On Fedora
@@ -75,7 +75,7 @@ rm /tmp/LanguageTool-stable.zip
 
 I use [vim-plug](https://github.com/junegunn/vim-plug) plugin manager in Neovim.
 It is why I use it to install the [LanguageTool plugin from vigoux](https://github.com/vigoux/LanguageTool.nvim) (but other choices are possible).
-Before I continue, I recommend you to have a recent version of Neovim (&ge; 0.4.2) to use this plugin (as it use recent changes in Neovim).
+Before I continue, I recommend you to have a recent version of Neovim (&ge; 0.4.2) to use this plugin (as it uses recent changes in Neovim).
 
 In your `~/.config/nvim/init.vim` between the `call plug#begin(<plugging_folderpath>)` and `call plug#end()` you have to add the following lines:
 

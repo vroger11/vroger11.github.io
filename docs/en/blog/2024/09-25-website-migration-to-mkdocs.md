@@ -13,13 +13,13 @@ After maintaining this website using Jekyll for a couple of years, I decided it 
 
 ## Why Move from Jekyll to MkDocs?
 
-Jekyll is a fantastic static site generator, especially if you're hosting on GitHub Pages. It provides great support for blog posts, themes, and plugins, but it wasn’t meeting all my needs anymore. I did not have a search bar, light dark themes and my website felt overall hacky. Maintaining separate platforms for blogging and documentation started to feel counterproductive. MkDocs, a static site generator designed primarily for documentation, seemed like the perfect alternative to unify everything.
+Jekyll is a fantastic static site generator, especially if you're hosting on GitHub Pages. It provides great support for blog posts, themes, and plugins, but it wasn’t meeting all my needs anymore. I did not have a search bar or light/dark themes, and my website felt overall hacky. Maintaining separate platforms for blogging and documentation started to feel counterproductive. MkDocs, a static site generator designed primarily for documentation, seemed like the perfect alternative to unify everything.
 
 ## Benefits of Using MkDocs for My Site
 
 ### Integrated Documentation
 
-MkDocs is built for documentation, making it easier to make tutorials with blocks for notes, search bar, navigation features. This integration allows me to work seamlessly between my blogs and technical write-ups without switching frameworks.
+MkDocs is built for documentation, making it easier to create tutorials with blocks for notes, a search bar, and navigation features. This integration allows me to work seamlessly between my blog and technical write-ups without switching frameworks.
 
 ### Simplified Workflow
 
@@ -37,12 +37,12 @@ The Material theme for MkDocs provides an elegant, modern look right out of the 
 
 ### Fewer Plugins for Blogging
 
-Jekyll has a rich ecosystem of plugins specifically designed for bloggers, while MkDocs has fewer options. For example, managing a series of posts or custom taxonomies is more mature in Jekyll, while MkDocs requires some workarounds to achieve similar functionality. Nevertheless, I never used this functionality, so it is not a huge loss for me.
+Jekyll has a rich ecosystem of plugins specifically designed for bloggers, while MkDocs has fewer options. For example, managing a series of posts or custom taxonomies are more mature in Jekyll, while MkDocs requires some workarounds to achieve similar functionality. Nevertheless, I never used this functionality, so it is not a huge loss for me.
 
 ### Limited Theme Flexibility
 
 MkDocs is more rigid in terms of theming compared to Jekyll. While the Material theme looks great, it doesn’t allow the same level of customization that Jekyll themes do without delving into custom CSS.
-This is a big plus for me, as I spent too much time tweaking Jekyll's default theme, only to achieve somewhat average results.
+This is a big downside for me, as I spent too much time tweaking Jekyll's default theme, only to achieve somewhat average results.
 
 ## Giscus Instead of Disqus
 
@@ -62,7 +62,7 @@ Giscus is open source, which aligns with my preference for using open and transp
 
 ## Final Thoughts
 
-Switching from Jekyll to MkDocs has streamlined my workflow, making it easier to manage both website and my blog. While MkDocs might not be the go-to choice for traditional bloggers, its simplicity and focus on documentation make it a powerful tool for technical content creators like myself. The transition has allowed me to simplify my setup and keep everything more organized.
+Switching from Jekyll to MkDocs has streamlined my workflow, making it easier to manage both my website and my blog. While MkDocs might not be the go-to choice for traditional bloggers, its simplicity and focus on documentation make it a powerful tool for technical content creators like myself. The transition has allowed me to simplify my setup and keep everything more organized.
 
 For those who run documentation-heavy blogs or have technical projects that need detailed documentation, I highly recommend trying out MkDocs (especially with the Material theme). And if you’re looking for a fast, privacy-respecting comment system, Giscus is a perfect fit.
 

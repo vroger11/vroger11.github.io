@@ -17,7 +17,7 @@ In this post I will describe my main usage and how I configure it.
 ## Using the default Ubuntu bashrc configuration
 
 The default configuration in Ubuntu is nice and I use it as a base for my default configuration.
-First, let review the basic features it offers.
+First, let's review the basic features it offers.
 
 ### Default completion
 
@@ -25,7 +25,7 @@ Completion in terminal is essential to gain productivity.
 In bash it is by default activated by pressing the Tab key.
 Ubuntu enables most of the useful completions by default, such as command options completion (`apt ins<Tab>` gives you `apt install`) or folders/files completion.
 Nevertheless, the default completion behavior seems weird to me.
-If you press multiple times the Tab key you end up with the same listing showed to you multiple times.
+If you press multiple times the Tab key you end up with the same listing shown to you multiple times.
 Such as in the following clip:
 
 <figure markdown="span">
@@ -41,7 +41,7 @@ But, if you know a part of the command you want to reuse (and it is high in your
 To enter in recursive mode, you have to press CTRL+R keys and type the first letters of your choice (such as `ssh`).
 The result is the first command matching your search in your bash history.
 If you want the next matching results in your bash history, you just have to press the CTRL+R key combination.
-I appreciate this behavior, so I let it as is in my configuration.
+I appreciate this behavior, so I leave it as is in my configuration.
 
 ### Alerts
 
@@ -86,7 +86,7 @@ if [ "$color_prompt" = yes ]; then
 
 You have to replace the default PS1 value by yours.
 
-Create the PS1 value can be long as it uses a complex syntax.
+Creating the PS1 value can be long as it uses a complex syntax.
 If you are lazy like me, you can use [ezprompt](https://ezprompt.net/).
 It is an interactive website to create PS1 value.
 
@@ -102,7 +102,7 @@ PATH=~/bin:$PATH
 ### Completion
 
 As you saw in the previous section, the default completion mode is not fantastic.
-By default, bash bind the Tab key with the `complete` command.
+By default, bash binds the Tab key with the `complete` command.
 Fortunately, bash ships with an alternative: menu-complete.
 menu-complete makes tab cycle through suggestions after listing them.
 Here is the same example shown in the previous section but using menu-complete:
@@ -140,7 +140,7 @@ bind '"²":menu-complete-backward' # for azerty keyboard
 
 You can find my full bashrc [here](https://github.com/vroger11/vroger11-configs/blob/master/bash/bashrc).
 It contains more customizations, like gem configuration and miniconda initialization.
-I tested it under Konsole terminal emulator under Ubuntu 18.04 with two username.
+I tested it under Konsole terminal emulator under Ubuntu 18.04 with two usernames.
 Nevertheless, be careful of what you do with it.
 I do not provide any warranty.
 

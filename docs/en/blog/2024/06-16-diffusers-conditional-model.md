@@ -18,7 +18,7 @@ Following my previous post on unconditional generation using the diffusers libra
 
 Conditional diffusion models extend unconditional diffusion by introducing additional information during the generation process. This additional information, or conditioning input, can guide the model to produce samples that belong to a specific category or possess certain characteristics. Common conditioning inputs include text descriptions, class labels, or other image attributes.
 
-In this tutorial, we will use [one-hot](https://en.wikipedia.org/wiki/One-hot) encoded labels as the conditioning input. One-hot encoding is a representation of categorical variables as binary vectors. This method is especially suitable for tasks like image generation where each image corresponds to a discrete category. Taken back to our previous dataset, we will have 5 categories : `[hero, non-hero, food, spell, side-facing hero]`.
+In this tutorial, we will use [one-hot](https://en.wikipedia.org/wiki/One-hot) encoded labels as the conditioning input. One-hot encoding is a representation of categorical variables as binary vectors. This method is especially suitable for tasks like image generation where each image corresponds to a discrete category. Taken back to our previous dataset, we will have 5 categories: `[hero, non-hero, food, spell, side-facing hero]`.
 
 ## Define the unet model, the noise scheduler and network to embed our labels
 
@@ -47,7 +47,7 @@ noise_scheduler = DDPMScheduler(num_train_timesteps=200)
 ```
 
 To introduce conditions with such a model, you can use cross attention block, hence the use of `"CrossAttnDownBlock2D"` and `"CrossAttnUpBlock2D"` in our unet.
-Now we need some network to embed our one-hot data into the desired embedding size, here we will take the similar network as in the deeplearning.ai course:
+Now we need some network to embed our one-hot data into the desired embedding size, here we will take a similar network as in the deeplearning.ai course:
 
 ```python
 class UnsqueezeLayer(nn.Module):
@@ -86,7 +86,7 @@ emb_net = CustomSequential(
 )
 ```
 
-Here, we used a custom class to have `device` and `dtype` properties on this model (to be able to use it in our final pipeline). As `UNet2DConditionModel` is designed to have text embeddings of shape `[batch, sequence_length, feature_dim]`, our `emb_net` finish with a squeeze to have the embedding of shape `[batch_size, 1, class_emb_size]`. Having no sequence in our labels, this suits better our case.
+Here, we used a custom class to have `device` and `dtype` properties on this model (to be able to use it in our final pipeline). As `UNet2DConditionModel` is designed to have text embeddings of shape `[batch, sequence_length, feature_dim]`, our `emb_net` finishes with a squeeze to have the embedding of shape `[batch_size, 1, class_emb_size]`. Having no sequence in our labels, this suits better our case.
 
 ## Train the model
 
@@ -308,7 +308,7 @@ fig.show()
 ![generated images](../../../assets/images/diffusers/tutorial_2_conditional.png)
 
 Here we go, we have generated our first conditioned examples using the diffusers library with one-hot labels.
-The full notebook and weights is available [here](https://github.com/vroger11/diffusers-tutorials).
+The full notebook and weights are available [here](https://github.com/vroger11/diffusers-tutorials).
 
 I hope this helps and/or inspires some of you.
 

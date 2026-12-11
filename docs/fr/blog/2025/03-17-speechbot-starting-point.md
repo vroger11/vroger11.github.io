@@ -16,7 +16,7 @@ excerpt: Comment créer rapidement un agent de parole à parole efficace.
 
 Ce post est le point de départ de ma nouvelle série de tutoriels sur la création d'un agent de parole à parole efficient.
 Nous examinerons les choix faits et le type d'architecture choisi.
-Dans ce post, nous nous concentrerons sur la version initiale disponnible sur [GitHub](https://github.com/vroger11/SpeechBot).
+Dans ce post, nous nous concentrerons sur la version initiale disponible sur [GitHub](https://github.com/vroger11/SpeechBot).
 L'objectif est d'avoir une solution performante qui peut fonctionner sur une configuration de bureau moyenne (j'ai utilisé un AMD Ryzen 7 5700X, 32 Go de RAM et une NVIDIA RTX 4060).
 Vous pouvez voir l'application en action sur [YouTube](https://youtu.be/5Cik2asxGfM) ou vous pouvez l'essayer sur votre machine.
 Tous les modèles utilisés sont rassemblés sur Hugging Face Hub, et la solution est construite en utilisant plusieurs modèles au lieu d'un seul.
@@ -85,11 +85,11 @@ Voici les détails de pourquoi j'ai sélectionné ces bibliothèques :
 
 ### Streamlit
 
-Streamlit est une libraire open-source qui vous permet de créer de belles applications web pour les projets de machine learning et de science des données avec un minimum d'effort. Il est utilisé pour le frontend pour capturer la parole de l'utilisateur, afficher les étapes intermédiaires et jouer la parole générée.
+Streamlit est une bibliothèque open-source qui vous permet de créer de belles applications web pour les projets de machine learning et de science des données avec un minimum d'effort. Il est utilisé pour le frontend pour capturer la parole de l'utilisateur, afficher les étapes intermédiaires et jouer la parole générée.
 
 ### FastAPI
 
-FastAPI est une librarie web moderne, rapide (haute performance) pour la création d'API avec Python basé sur les annotations de type standard de Python. Il est utilisé pour créer des API REST pour chaque service (STT, LLM, TTS) en raison de sa rapidité et de sa facilité d'utilisation. De plus, la génération automatique de documentation Swagger et ReDoc (j'utilise Swagger pour tester mes services indépendamment) le rend adapté au développement rapide.
+FastAPI est une bibliothèque web moderne, rapide (haute performance) pour la création d'API avec Python basé sur les annotations de type standard de Python. Il est utilisé pour créer des API REST pour chaque service (STT, LLM, TTS) en raison de sa rapidité et de sa facilité d'utilisation. De plus, la génération automatique de documentation Swagger et ReDoc (j'utilise Swagger pour tester mes services indépendamment) le rend adapté au développement rapide.
 
 !!! warning "Avertissement"
     Cette application dans sa première version est conçue pour un seul utilisateur. La mise en œuvre des services FastAPI n'est pas écrite pour des utilisateurs concurrents.

@@ -16,12 +16,12 @@ excerpt: How to save and use credentials with git.
 Git credentials are the username and password you used to log into a repository on a server.
 Saving them allows you to avoid typing your username and password when required (mainly pull and push operations).
 
-## Why saving git credentials?
+## Why save git credentials?
 
 The use of SSH and GPG keys is available on most popular git servers such as on GitLab or on GitHub websites.
 It allows the user to avoid typing their username and password.
 
-Some website does not support this feature (overleaf git server for instance). Also, if you are like me, you use a multitude of git servers (and configuring each SSH keys become a pain).
+Some websites do not support this feature (overleaf git server for instance). Also, if you are like me, you use a multitude of git servers (and configuring each SSH key becomes a pain).
 
 ## Save git credentials
 
@@ -38,7 +38,7 @@ Afterwards, git will fill automatically the credentials for each repository.
 ## Cache expiration
 
 For security reasons (especially if you are not on your personal computer), it is better that the stored credentials expire after a certain amount of time.
-Let's say you want that delay being 4 hours.
+Let's say you want that delay to be 4 hours.
 You just have to type:
 
 ```bash

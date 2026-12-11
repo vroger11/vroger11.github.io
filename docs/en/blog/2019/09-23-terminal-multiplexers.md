@@ -11,13 +11,13 @@ excerpt: Explanation of how to have several sessions/windows in a single termina
 
 ## What are terminal multiplexers?
 
-Terminal multiplexer is a tool allowing to have multiple sessions/windows in a single terminal display.
-It is useful to split screen into multiple shells or accessing to multiple windows from the current one.
-The handiest use is when you use remote computers/servers to do some computations (let say to learn a model on GPUs).
-Indeed, throw a ssh connection you can't leave your session without killing your current process.
-While terminal multiplexers allow the user to log out and keeping the session active.
-It requires to detach the current session.
-After a reconnection throw ssh, you have to reattach your detached session (without losing your processes).
+A terminal multiplexer is a tool allowing to have multiple sessions/windows in a single terminal display.
+It is useful to split screen into multiple shells or access multiple windows from the current one.
+The handiest use is when you use remote computers/servers to do some computations (let's say to learn a model on GPUs).
+Indeed, through an ssh connection you can't leave your session without killing your current process.
+While terminal multiplexers allow the user to log out and keep the session active.
+It requires detaching the current session.
+After a reconnection through ssh, you have to reattach your detached session (without losing your processes).
 
 I use it a lot on my local machine and on remote servers to have a homogeneous way to interact with my different setups.
 In this article I will expose [Tmux](https://github.com/tmux/tmux/wiki) software.
@@ -49,9 +49,9 @@ sudo dnf install tmux
 All configurations are in `~/.tmux.conf` file.
 In this section I will detail my personal configuration.
 My configuration files are [here](https://github.com/vroger11/vroger11-configs/tree/master/tmux).
-I will update this post over time as my configuration evolve.
+I will update this post over time as my configuration evolves.
 
-First, lets look at my configuration:
+First, let's look at my configuration:
 
 <figure markdown="span">
     ![Example of tmux](../../../assets/images/tmux-example.png)
@@ -60,7 +60,7 @@ First, lets look at my configuration:
 I do not modify a lot the tmux status bar, the only modifications are the following:
 
 - the selected window appears in blue (the others are in green),
-- the bottom right display the ram usage for the GPUs and the CPU RAM.
+- the bottom right displays the ram usage for the GPUs and the CPU RAM.
 
 #### Installation
 
@@ -84,7 +84,7 @@ Look at [The Tao of tmux book](https://leanpub.com/the-tao-of-tmux/read#status-b
 
 ### Usage
 
-First, let start a session.
+First, let's start a session.
 In your terminal (or terminal emulator) type this:
 
 ```bash
@@ -101,7 +101,7 @@ To use tmux shortcuts, you have to press `<Ctrl+b>` first then type:
 - `c` to create a new tab in your multiplexer.
 - `d` to detach your session.
 
-I do every other actions like selecting terminal tab, resizing split or select split using my mouse.
+I do every other action like selecting terminal tab, resizing split or selecting split using my mouse.
 To reattach your previous session, just type:
 
 ```bash

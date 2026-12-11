@@ -20,7 +20,7 @@ Associé au CI/CD, cela permet de construire, tester et déployer automatiquemen
 Cependant, la résolution des dépendances Python ralentit souvent la construction des images.
 
 Ce post propose une solution rapide et reproductible avec uv, qui permet de construire des images Python pour l’entraînement ou l’inférence plus vite et plus fiablement.
-Ce n’est pas un tutoriel sur uv ni sur Docker. Si vous en avez besoin, commence avec le [guide officiel uv](https://docs.astral.sh/uv/getting-started/) et consulte les [cours IBM sur Coursera](https://www.coursera.org/learn/ibm-containers-docker-kubernetes-openshift) pour Docker.
+Ce n’est pas un tutoriel sur uv ni sur Docker. Si vous en avez besoin, commencez avec le [guide officiel uv](https://docs.astral.sh/uv/getting-started/) et consultez les [cours IBM sur Coursera](https://www.coursera.org/learn/ibm-containers-docker-kubernetes-openshift) pour Docker.
 
 ## ⚡ Pourquoi `uv` ?
 
@@ -140,7 +140,7 @@ Utiliser `uv` dans tes builds Docker apporte :
 * Des builds d’images plus rapides que `pip`, `poetry` ou `conda`.
 * Une résolution de dépendances déterministe et figée.
 
-Que vous travaillez en local ou que vous déployez dans le cloud, `uv` simplifie et accélère la gestion des environnements Python.
+Que vous travailliez en local ou que vous déployiez dans le cloud, `uv` simplifie et accélère la gestion des environnements Python.
 
 Bonne pratique : ajoute `.venv` dans ton `.dockerignore`. Ça t’évitera de déboguer un mauvais environnement par erreur.
 Cela peut arriver en utilisant par mégarde `COPY . /workspace`, à éviter aussi.

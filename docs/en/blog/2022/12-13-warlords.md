@@ -8,11 +8,11 @@ tags:
     - Visualizations
 hide:
     - navigation
-excerpt: Second episode of the age of empires 2 tournaments I've been following, hence new visualizations 😃.
+excerpt: Second episode of the Age of Empires 2 tournaments I've been following, hence new visualizations 😃.
 ---
 
 This post is the second episode of my Age of Empires 2 tournaments series (have a look at [my first one](12-08-redbull-wololo-legacy.md) if you missed it).
-All work done here concern the main event (it is what interest me the most in tournaments).
+All work done here concerns the main event (it is what interests me the most in tournaments).
 
 Here, the two main colors I picked from the logo result in more pleasant dataviz (at least to my point of view).
 This time, I improved my dataviz on the following aspects:
@@ -39,7 +39,7 @@ I tried things to illustrate it but was not happy about the result, so it ended 
 
 Next, we have the matrix of which civilization was played for each map.
 In this tournament, the civilizations not played on this main event were: Goths, Slavs, Vietnamese, Huns, Celts, and Sicilians.
-Here we have a huge matrix as we have more maps compare to Red Bull Wololo Legacy.
+Here we have a huge matrix as we have more maps compared to Red Bull Wololo Legacy.
 It is now easier to read it, but the esthetic is not enough for me (maybe next time will be better).
 
 <figure markdown="span">
@@ -49,7 +49,7 @@ It is now easier to read it, but the esthetic is not enough for me (maybe next t
 ## Which maps were popular?
 
 This one got more attention from people compared to the one from the previous tournament.
-I think it is due to the way I sorted the abscises, but also because the map pool is big enough to require such visualization to better understand what happened.
+I think it is due to the way I sorted the abscissas, but also because the map pool is big enough to require such visualization to better understand what happened.
 
 <figure markdown="span">
 ![Which maps were popular?](../../../assets/images/dataviz/aoe/warlords/1/maps_played.png){:width="1200px"}
@@ -57,7 +57,7 @@ I think it is due to the way I sorted the abscises, but also because the map poo
 
 ## Kill/death of each civilization played
 
-Here, as for the visualization above, I sorted the abscises with the amount for game played.
+Here, as for the visualization above, I sorted the abscissas with the amount of games played.
 I think it is better than sorting them alphabetically.
 Some asked for the win rate, while it is understandable for civilizations played more than 10 times, I am uncertain if it is good for the other case.
 I still love the discussions it generates 😄.
@@ -71,7 +71,7 @@ Even so, I plan to work on this one to improve its quality.
 
 Finally, the wheel of victory!
 Compared to last time, I did not publish a png one on Reddit.
-It is an exclusivity for those reading post 😉.
+It is an exclusivity for those reading this post 😉.
 As I wanted it to provide additional information compared to last tournament (also as the map pool is huge), I opted for an interactive visualization.
 The result is less pretty than the previous from Red Bull, but I hope you will enjoy it.
 You can hover each segment with your mouse to gather information, and even click on categories to look at a specific map or category of map (click on the warlord logo to go back).
@@ -84,7 +84,7 @@ assets/interactive_dataviz/aoe/warlords/1/wheel.html
 ## What is next?
 
 I want to gather more data using different sources to complete or create new data visualizations.
-For now, I will focus on [captain mode](https://www.aoe2cm.net/) data, and if you know API I can use, feel free to comment.
+For now, I will focus on [captain mode](https://www.aoe2cm.net/) data, and if you know an API I can use, feel free to comment.
 Also, if you know contacts I should reach, feel free to share 😄.
 
 The next tournament I will cover is the [Grand Melee](https://youtu.be/QMApAc6IojQ), the hype is there!

@@ -69,7 +69,7 @@ I tested this configuration with **gemma4 12b** on my RTX 4060 (8GB VRAM), and t
 
 While inference speeds may be slower for larger models like gemma4 12b, I can now use it with agentic apps!
 
-To fix this on Windows or Mac, you can go on the setting of the ollama desktop app and modify the context size directly there.
+To fix this on Windows or Mac, you can go to the settings of the ollama desktop app and modify the context size directly there.
 
 ---
 

@@ -19,16 +19,16 @@ Aujourd'hui, nous allons voir comment utiliser les clés SSH pour automatiser pl
 Dans cet article de blogue, nous allons voir deux cas d'utilisation:
 
 - Identification automatique à des serveurs utilisant le protocole SSH.
-- Identification automatique lors de commandes push/push sur des serveurs git (comme GitHub ou GitLab).
+- Identification automatique lors de commandes push/pull sur des serveurs git (comme GitHub ou GitLab).
 
-Les clés SSH sont composées d'une clé publique pour encoder les messages (destiné aux serveurs) et une clé privée afin de lire ces messages (destiné pour le client du serveur).
+Les clés SSH sont composées d'une clé publique pour encoder les messages (destinée aux serveurs) et d'une clé privée afin de lire ces messages (destinée au client du serveur).
 Si vous voulez plus d'information sur ce protocole, allez voir [ici](https://delicious-insights.com/fr/articles/comprendre-et-maitriser-les-cles-ssh/).
 
 La distribution utilisée (et testée) pour ce tutoriel est Kubuntu 20.04 LTS (ma nouvelle distribution, mais c'est pour un futur article de blogue).
 
 ## Préparer le côté client
 
-Dans cette section, nous allons préparer le client qu'il puisse s'identifier automatiquement sur les serveurs.
+Dans cette section, nous allons préparer le client pour qu'il puisse s'identifier automatiquement sur les serveurs.
 D'abord, créons une paire de clés publique et privée.
 Enfin, nous démarrerons l'agent de clés SSH pour le configurer avec la clé privée.
 
@@ -61,13 +61,13 @@ eval "$(ssh-agent -s)"
 ssh-add ~/.ssh/id_rsa
 ```
 
-Maintenant, nous avons une paire de clés privée et publique ainsi que l'agent de clé SSH de configurés.
+Maintenant, nous avons une paire de clés privée et publique ainsi que l'agent de clé SSH configuré.
 Nous sommes prêts pour automatiser les identifications SSH vers des serveurs SSH et/ou serveur git.
 
 ## Automatisez votre connexion sur les serveurs en utilisant SSH
 
 Pour automatiser l'étape de saisie de votre mot de passe, vous pouvez ajouter votre clé publique dans la liste des clés autorisées de vos serveurs.
-Avant ça, assurez-vous que votre espace utilisateur distant contienne le dossier `~/ssh`:
+Avant ça, assurez-vous que votre espace utilisateur distant contient le dossier `~/ssh`:
 
 ```bash
 ssh <identifiant>@<adresse_serveur> mkdir -p .ssh
@@ -80,7 +80,7 @@ cat ~/.ssh/id_rsa.pub | ssh <identifiant>@<adresse_serveur> 'cat >> .ssh/authori
 ```
 
 Maintenant, votre serveur est configuré avec votre paire de clés SSH.
-Vous pouvez répéter ces deux étapes pour chaque serveur dont vous avez accès.
+Vous pouvez répéter ces deux étapes pour chaque serveur auxquels vous avez accès.
 
 ## Automatiser vos authentifications sur les serveurs Git
 
@@ -93,13 +93,13 @@ Pour copier votre clé publique sur un site internet (tel que GitHub ou GitLab) 
 sudo apt install xclip
 ```
 
-ou si vous êtes sur manjaro:
+ou si vous êtes sur Manjaro:
 
 ```bash
 sudo pamac install xclip
 ```
 
-Ensuite, c'est aussi simple que suit:
+Ensuite, c'est aussi simple que ceci:
 
 ```bash
 xclip -sel clip < ~/.ssh/id_rsa.pub
@@ -150,17 +150,17 @@ echo 'ssh-add < /dev/null' >> ~/.config/autostart-scripts/ssh-add.sh
 chmod +x ~/.config/autostart-scripts/ssh-add.sh
 ```
 
-L'étape suivante consiste à taper la commande suivante et de **cocher la case pour se souvenir du mot de passe**:
+L'étape suivante consiste à taper la commande suivante et à **cocher la case pour se souvenir du mot de passe**:
 
 ```bash
 ~/.config/autostart-scripts/ssh-add.sh
 ```
 
-Cela va permettre à kwallet (portefeuille de clés de KDE) de retenir le mot de passe pour votre clé privée et la débloquer après chaque connexion.
+Cela va permettre à kwallet (portefeuille de clés de KDE) de retenir le mot de passe pour votre clé privée et de la débloquer après chaque connexion.
 
 ## Garder les identités de l'agent SSH sur Manjaro après un redémarrage
 
-Après mon passage sur Manjaro linux ([voir mon post sur ma migration](../2022/09-01-my-switch-to-manjaro.md)), je me suis aperçu que la méthode pour Kubuntu ne fonctionnait pas (et risque de ne pas fonctionner sur les prochaines LTS). Voici ma solution, qui est une combinaison de deux approches que vous pouvez retrouver dans mes sources.
+Après mon passage sur Manjaro Linux ([voir mon post sur ma migration](../2022/09-01-my-switch-to-manjaro.md)), je me suis aperçu que la méthode pour Kubuntu ne fonctionnait pas (et risque de ne pas fonctionner sur les prochaines LTS). Voici ma solution, qui est une combinaison de deux approches que vous pouvez retrouver dans mes sources.
 
 Tout d'abord, assurez-vous d'avoir le nécessaire :
 
@@ -168,7 +168,7 @@ Tout d'abord, assurez-vous d'avoir le nécessaire :
 sudo pamac install kwallet ksshaskpass kwalletmanager
 ```
 
-Ensuite, configurons notre système et zsh pour utiliser les voix de communications adaptées à l'agent ssh:
+Ensuite, configurons notre système et zsh pour utiliser les voies de communication adaptées à l'agent ssh:
 
 ```bash
 sudo echo '#!/bin/sh' > /etc/profile.d/ssh-askpass.sh
@@ -202,7 +202,7 @@ ExecStop=kill -15 $MAINPID
 WantedBy=default.target
 ```
 
-Ce service lance l'agent ssh à chaque authentification et ajoute la clé privée que vous avez créée en début de cet article.
+Ce service lance l'agent ssh à chaque authentification et ajoute la clé privée que vous avez créée au début de cet article.
 Nous allons maintenant l'activer et le lancer :
 
 ```bash
@@ -210,7 +210,7 @@ systemctl --user daemon-reload
 systemctl --user enable ssh-agent.service
 ```
 
-Maintenant vous pouvez redémarrer votre machine et toute est bon 😄. En espérant que cela vous a été utile 😉.
+Maintenant vous pouvez redémarrer votre machine et tout est bon 😄. En espérant que cela vous a été utile 😉.
 
 ## Sources et inspirations
 

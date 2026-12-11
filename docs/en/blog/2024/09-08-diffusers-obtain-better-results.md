@@ -9,10 +9,10 @@ tags:
     - Python
 hide:
     - navigation
-excerpt: This is the third post on the Diffusers library. It is focusing on enhancing both inference speed and the quality of generated image compared to our previous post.
+excerpt: This is the third post on the Diffusers library. It is focusing on enhancing both inference speed and the quality of generated images compared to our previous post.
 ---
 
-Welcome to the third installment of our series on the Diffusers library. In this post, we’ll explore strategies to enhance both the inference speed and the quality of generated images. Thus, we will improve the techniques discussed in our previous article, also, we will also use new ones.
+Welcome to the third installment of our series on the Diffusers library. In this post, we’ll explore strategies to enhance both the inference speed and the quality of generated images. Thus, we will improve the techniques discussed in our previous article, and we will also use new ones.
 
 !!!info "Note on Best Practices"
     Before we dive into the technical details, it’s important to note that this post does not adhere to all best practices typically recommended for machine learning projects. Specifically, we are not utilizing dataset versioning, tracking tools like MLflow, or hyperparameter optimization frameworks such as Optuna. These practices are essential for a robust ML workflow and will be addressed in future posts, though not immediately. The focus of this tutorial is to present a simplified workflow that is easier to follow and understand.
@@ -120,7 +120,7 @@ In the following subsections, we will explore techniques to enhance the results 
 
 ### Conditional Network Warm-Up
 
-To enforce the conditioned result concordance we use a warm-up strategy for the conditional network. But, this induce overfitting of the UNet over the ground truth. To tackle this problem, after freezing the parameters of the conditional network, we apply random masking of labels (context) using a Bernoulli distribution.
+To enforce the conditioned result concordance we use a warm-up strategy for the conditional network. But, this induces overfitting of the UNet over the ground truth. To tackle this problem, after freezing the parameters of the conditional network, we apply random masking of labels (context) using a Bernoulli distribution.
 This approach stabilizes the training process and helps prevent the UNet from overfitting to the conditional network.
 
 I’ve chosen an arbitrary warm-up value of 80 for demonstration purposes in this tutorial. This may not be the optimal value for all scenarios. In real-world applications, it is advisable to monitor model performance and adjust the warm-up step accordingly to determine the best time to freeze the conditional network.
@@ -217,13 +217,13 @@ Note that we avoid applying Dropout to the output of our embedding network to pr
 
 We use the AdamW optimizer, which incorporates weight decay. This technique aids in better regularization by penalizing large weights.
 
-So set this up, we have to change an import:
+To set this up, we have to change an import:
 
 ```python
 from torch.optim import AdamW
 ```
 
-Also change the optimizer creation and using a `weight_decay`, here I chose an arbitrary value that works well in most cases but deserve to be chosen more carefully if you have the computations capacities:
+Also change the optimizer creation and use a `weight_decay`, here I chose an arbitrary value that works well in most cases but deserves to be chosen more carefully if you have the computational capacity:
 
 ```python
 optimizer = AdamW(chain(unet.parameters(), emb_net.parameters()), lr=lr, weight_decay=1e-4)

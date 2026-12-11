@@ -6,7 +6,7 @@ tags:
     - Astuces
 hide:
     - navigation
-excerpt: Comme les clés USB amorçables peuvent être difficiles à formater avec des interfaces graphiques basé sur gparted, ce rappel peut faire gagner beaucoup de temps dans la recherche d'une solution.
+excerpt: Comme les clés USB amorçables peuvent être difficiles à formater avec des interfaces graphiques basées sur gparted, ce rappel peut faire gagner beaucoup de temps dans la recherche d'une solution.
 ---
 
 Cet article de blogue est surtout un rappel pour moi, car je lutte à chaque fois pour arriver à cette solution 😜.
@@ -14,7 +14,7 @@ Après avoir créé une clé d'amorçage avec ma distribution préférée (KDE N
 
 Voici les étapes que je dois faire pour être capable de modifier la clé USB avec une interface graphique de formatage.
 
-## Identifier le nom de clé USB dans votre système
+## Identifier le nom de la clé USB dans votre système
 
 D'abord, tapez la commande suivante:
 
@@ -37,7 +37,7 @@ Ici, ma clé d'amorçage a le nom sda.
 
 ## Remplir la clé de zéros
 
-Soyez vigilants dans cette partie, vous pouvez endommager votre système d'exploitation en cas d'erreurs!
+Soyez vigilants dans cette partie, vous pouvez endommager votre système d'exploitation en cas d'erreur!
 Maintenant, il vous faut taper les commandes suivantes et remplacer `/dev/sda` par `/dev/<le nom de votre clé>`.
 
 ```bash

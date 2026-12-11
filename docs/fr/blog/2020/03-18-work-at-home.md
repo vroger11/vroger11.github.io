@@ -14,7 +14,7 @@ excerpt: Ensemble d'outils pour travailler à domicile. Il comprend l'utilisatio
 
 Cet article de blogue présente toutes les configurations que j'ai effectuées pour travailler depuis chez moi.
 C'est particulièrement utile lorsque vous êtes en quarantaine (ou allez être, car la progression du COVID-19 est alarmante).
-Je vais décrire toutes les étapes pour les utilisateurs Ubuntu avec un environnement KDE, les manipulations pour les utilisateurs de GNOME étant similaire je n'irai pas en détail pour ce cas.
+Je vais décrire toutes les étapes pour les utilisateurs Ubuntu avec un environnement KDE, les manipulations pour les utilisateurs de GNOME étant similaires, je n'irai pas en détail pour ce cas.
 
 ## Connecter votre ordinateur personnel au VPN de votre laboratoire/compagnie en utilisant OpenVPN
 
@@ -43,7 +43,7 @@ Pour les utilisateurs de KDE, aller dans le widget de réseaux:
     ![widget réseaux](../../../assets/images/work_at_home/Network_widget.png)
 </figure>
 
-Ensuite, cliquez sur l'icône "Configure network connections..."  (entouré de bleue sur l'image précédente).
+Ensuite, cliquez sur l'icône "Configure network connections..." (entourée en bleu sur l'image précédente).
 Cela ouvre la fenêtre de configuration suivante:
 
 <figure markdown="span">
@@ -59,7 +59,7 @@ Cela vous ouvrira le menu suivant:
 
 Ici, cliquez sur OpenVPN, puis cliquez sur "Create" et suivez les instructions de votre compagnie/laboratoire.
 Si votre laboratoire/compagnie fournit un fichier OpenVPN, c'est encore plus simple.
-Il vous faut cliquer sur "Import VPN connection..." et sélectionnez le fichier qui vous est fourni.
+Il vous faut cliquer sur "Import VPN connection..." et sélectionner le fichier qui vous est fourni.
 
 ## Se connecter à un serveur distant
 
@@ -88,7 +88,7 @@ Maintenant, à chaque connexion via ssh, je me trouve dans une session tmux nomm
 ## Travailler avec des Notebooks de Jupyter Lab
 
 Si vous utilisez Jupyter Lab, vous voulez certainement utiliser votre navigateur local pour accéder à vos notebooks.
-Il y a une multitude de solutions disponible sur internet.
+Il y a une multitude de solutions disponibles sur internet.
 Ici je vous donne ma solution:
 
 1. Créer un mot de passe pour les notebooks de jupyter (côté serveur):
@@ -97,7 +97,7 @@ Ici je vous donne ma solution:
     jupyter notebook password
     ```
 
-2. Lancer jupyter lab en utilisant un port définit (ici 8887):
+2. Lancer jupyter lab en utilisant un port défini (ici 8887):
 
     ```bash
     jupyter lab --port=8887 --no-browser
@@ -110,13 +110,13 @@ Ici je vous donne ma solution:
     ssh -N -f -L 8888:localhost:8887 <login>@<adresse_serveur>
     ```
 
-4. Utiliser votre navigateur local et pour aller sur [localhost:8888/](localhost:8888/).
-    Ensuite, entrez votre mot de passe créé en étape 1.
+4. Utiliser votre navigateur local et aller sur [localhost:8888/](localhost:8888/).
+    Ensuite, entrez votre mot de passe créé à l'étape 1.
 
 5. Profitez
 
 Lorsque vous avez fini, vous voulez certainement arrêter le tunnel ssh sur votre machine locale.
-Pour faire cela, il faut identifier le PID de la commande utilisée en étape 3 en utilisant la commande:
+Pour faire cela, il faut identifier le PID de la commande utilisée à l'étape 3 en utilisant la commande:
 
 ```bash
 ps -ax | grep "ssh -N -f -L"

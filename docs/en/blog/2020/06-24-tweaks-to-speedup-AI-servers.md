@@ -20,11 +20,11 @@ These configurations save me time and here they are.
 
 This trick is the most important I have found.
 By default, Linux file systems use the atime option.
-It consists in writing the last access time in every read files.
+It consists of writing the last access time in every read file.
 This induces high IO disk usage when learning on large datasets with many files.
 In my experiments, I gain roughly 5% of computing time on a training set of around 30000 audio files (with each audio being less than 10s).
 More files will yield to improve this gain.
-Remenber that having a High-performance data management like hdf5 is a good alternative to this solution (and may yield to greater performances).
+Remember that having a High-performance data management like hdf5 is a good alternative to this solution (and may yield to greater performances).
 
 In the next subsections, I will explain how to set the option noatime to a disk to disable the atime behavior.
 
@@ -46,7 +46,7 @@ To check this, just type the following command:
 df -h
 ```
 
-To unmount mounted disk, you have to type the following command:
+To unmount a mounted disk, you have to type the following command:
 
 ```bash
 umount <mounted point>
@@ -57,7 +57,7 @@ umount <mounted point>
 
 ### Create mount point
 
-Before mounting your data disk, you have to create the folder from which you will access to your data disk (or already use an existing one).
+Before mounting your data disk, you have to create the folder from which you will access your data disk (or already use an existing one).
 To do so, just type:
 
 ```bash
@@ -129,6 +129,6 @@ none    /tmp/    tmpfs    noatime,size=10%    0    0
     Don't forget to change the cache to use for these cases (or increase the size of `/tmp` in the line above depending on your RAM available).
 
 Hope it helps some of you.
-If you have advices or more trick don't hesitate to share your knowledge 😄.
+If you have advice or more tricks don't hesitate to share your knowledge 😄.
 
 Cheers, Vincent

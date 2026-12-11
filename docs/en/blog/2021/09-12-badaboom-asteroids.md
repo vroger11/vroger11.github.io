@@ -51,8 +51,8 @@ assets/interactive_dataviz/badaboom/asteroids/fig1.html
 
 By seeing this graph we can draw the following points:
 
-- The more the years pass and the more asteroids are observed (probably linked to an improvement of our observatories, even if more asteroids can cross us these last years).
-- The number of predicted asteroid passes is lower than the last 5 years. This is perhaps due to the fact that the efforts are put on the largest asteroids (see the following figure which can suggest this).
+- The more the years pass, the more asteroids are observed (probably linked to an improvement of our observatories, even if more asteroids can cross us these last years).
+- The number of predicted asteroid passes is lower than in the last 5 years. This is perhaps due to the fact that the efforts are put on the largest asteroids (see the following figure which can suggest this).
 - Asteroids do not usually make more than one pass per year.
 
 Now let's go into more detail with the following figure (also interactive):

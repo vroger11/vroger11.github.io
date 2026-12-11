@@ -9,17 +9,17 @@ tags:
     - Python
 hide:
     - navigation
-excerpt: This is my first article on using the Diffusers library to generate images with an unconditioned model.
+excerpt: This is my first article on using the Diffusers library to generate images with an unconditional model.
 ---
 
 In recent years, diffusion models have emerged as a powerful tool in the domain of generative modeling, often rivaling GANs (Generative Adversarial Networks) in producing high-quality images (have a look at [this paper](https://arxiv.org/abs/2105.05233) from 2021 and [stable diffusion](https://github.com/CompVis/stable-diffusion?tab=readme-ov-file) from 2022). These models operate by simulating a diffusion process where data is progressively noised and then denoised to generate new samples.
 
-New courses appear to explain how such method function. One of them is [How Diffusion Models Works](https://www.deeplearning.ai/short-courses/how-diffusion-models-work/) from DeepLearning.ai. It provides great notebooks to create our first diffusion model/pipeline. But, it is tedious to implement such an approach from scratch using only the PyTorch library (but a great way to learn the way such a method works).
+New courses appear to explain how such methods function. One of them is [How Diffusion Models Works](https://www.deeplearning.ai/short-courses/how-diffusion-models-work/) from DeepLearning.ai. It provides great notebooks to create our first diffusion model/pipeline. But, it is tedious to implement such an approach from scratch using only the PyTorch library (but a great way to learn the way such a method works).
 
 In this blog post, we will delve into the implementation of an Unconditional UNet using the [Diffusers](https://github.com/huggingface/diffusers) library from deeplearning.ai. We will walk through the key components of the code, explain how the diffusion process is modeled with the Diffusers library. All the code (as notebook) and trained weights can be found [there](https://github.com/vroger11/diffusers-tutorials).
 
 !!!info "Note"
-    This post will not explain how diffusion models works, but how to use diffusers library to simplify our life.
+    This post will not explain how diffusion models work, but how to use the diffusers library to simplify our life.
 
 ## Why the diffusers library?
 
@@ -112,7 +112,7 @@ def train(unet: UNet2DModel, noise_scheduler: DDPMScheduler, dataloader: DataLoa
         print(f"Epoch {epoch + 1}/{num_epochs}, Loss: {epoch_loss}")
 ```
 
-It prints the mean loss of each epoch. To train the model, we forward the model on random timesteps on data from a dataloader. Then, we compute the loss on the predicted noise to optimize the parameters of our model. In the notebook we used the dataloader from deeplearning.ai so nothing new under the sun 😛. As you can see, Diffusers library is not magical and require we implement some stuff ourselves.
+It prints the mean loss of each epoch. To train the model, we forward the model on random timesteps on data from a dataloader. Then, we compute the loss on the predicted noise to optimize the parameters of our model. In the notebook we used the dataloader from deeplearning.ai so nothing new under the sun 😛. As you can see, Diffusers library is not magical and requires us to implement some stuff ourselves.
 
 To save our pretrained model, a single line is required:
 
@@ -138,7 +138,7 @@ pipeline = DDPMPipeline(unet=model, scheduler=noise_scheduler)
 pipeline.to("cuda" if torch.cuda.is_available() else "cpu")
 ```
 
-And that's all, now generate new images is as simple as:
+And that's all, now generating new images is as simple as:
 
 ```python
 generated_image = pipeline(batch_size=16, num_inference_steps=500)

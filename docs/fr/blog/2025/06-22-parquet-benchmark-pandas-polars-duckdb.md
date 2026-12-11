@@ -49,7 +49,7 @@ Chaque framework gère ces colonnes différemment, mais le format Parquet garant
 
 ## 📦 Jeu de données : REALWORLD2016
 
-Ce benchmark utilise le [jeu de données REALWORLD2016](https://www.uni-mannheim.de/dws/research/projects/activity-recognition/dataset/dataset-realworld/) composé de mesures accéléromètre, gyroscope et magnétomètre sur 15 individus réalisant différentes activités.
+Ce benchmark utilise le [jeu de données REALWORLD2016](https://www.uni-mannheim.de/dws/research/projects/activity-recognition/dataset/dataset-realworld/) composé de mesures d'accéléromètre, de gyroscope et de magnétomètre sur 15 individus réalisant différentes activités.
 
 Chaque enregistrement contient :
 
@@ -61,7 +61,7 @@ Chaque enregistrement contient :
   - `orientation` (ex : torse, cuisse)
   - `sensor` (acc, gyr, mag)
 
-J’ai converti les fichiers CSV compressés d’origine en fichiers Parquet columnaires à l’aide de Pandas et PyArrow. Les colonnes catégorielles ont été typées explicitement au format standard d’Arrow, plus interopérable que les types enum spécifiques à Polars ou DuckDB.
+J’ai converti les fichiers CSV compressés d’origine en fichiers Parquet colonnaires à l’aide de Pandas et PyArrow. Les colonnes catégorielles ont été typées explicitement au format standard d’Arrow, plus interopérable que les types enum spécifiques à Polars ou DuckDB.
 Ainsi, les fichiers générés sont compatibles avec Pandas, Polars et DuckDB.
 
 ## 🧪 Tâches de benchmark
@@ -155,7 +155,7 @@ xychart-beta
     bar [2.17, 2.71, 6.33, 11.83]
 ```
 
-Polars utilise environ 25% de RAM en plus que Pandas, en raison d’Arrow et de son cache interne.
+Polars utilise environ 25 % de RAM en plus que Pandas, en raison d’Arrow et de son cache interne.
 
 DuckDB consomme presque 3 fois plus que Pandas, car il stocke les colonnes catégorielles comme des chaînes complètes (VARCHAR).
 

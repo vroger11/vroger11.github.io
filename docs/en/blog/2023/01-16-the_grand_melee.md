@@ -8,20 +8,20 @@ tags:
     - Visualizations
 hide:
     - navigation
-excerpt: Yet again, another tourney of age of empires 2, let us see my new visualizations.
+excerpt: Yet again, another tourney of Age of Empires 2, let us see my new visualizations.
 ---
 
 This post is the third episode in my Age of Empires 2 tournament series (check out [my first](../2022/12-08-redbull-wololo-legacy.md) and [my second](../2022/12-13-warlords.md) if you missed them).
 All the work done here is about the main event (that's what interests me the most in tournaments).
 As a reminder, I published most of these visualizations on [Reddit](https://www.reddit.com/user/vroger11) before making this post. This one is a summary of the tournament and the feedback I got.
 
-This time, I improved my visualizations with additional data from [Age of Empires Captains Mode](https://aoe2cm.net/) when it was useful and by adding a QR code as my signature for my works.
+This time, I improved my visualizations with additional data from [Age of Empires Captains Mode](https://aoe2cm.net/) when it was useful and by adding a QR code as my signature for my work.
 
 Now let's take a look at that work 😃.
 
 ## Player Achievements
 
-My first visualization is the one showing each rank obtained from the players with the number of games they won, lost.
+My first visualization is the one showing each rank obtained by the players with the number of games they won, lost.
 Here, there were fewer players for the main event, still we saw some great matches.
 
 <figure markdown="span">

@@ -50,7 +50,7 @@ Ce dont je suis content :
 
 - avoir évité les erreurs classiques liées aux valeurs aberrantes
 - avoir livré une application fonctionnelle et interactive
-- mon application peut gérer un grand nombre de points (près de 150 ans de données peuvent être affichés sur le premier graphique)
+- mon application peut gérer un grand nombre de points (près de 150 ans de données peuvent être affichées sur le premier graphique)
 - avoir appris à créer une interaction entre deux graphiques Plotly dans une app Streamlit (objectif personnel atteint)
 
 Pistes d'amélioration :
