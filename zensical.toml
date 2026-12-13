@@ -1,0 +1,186 @@
+# Zensical configuration.
+#
+# English content lives at the root of docs/ so that it keeps being served at
+# https://website.vincent-roger.fr/. French content lives in docs/fr/ and is
+# served at https://website.vincent-roger.fr/fr/.
+#
+# Zensical does not support mkdocs-static-i18n yet, so scripts/build_site.py
+# builds each locale separately and merges the result. Locale-specific
+# overrides live in the [locales.<code>] tables below.
+
+[project]
+site_name = "Vincent ROGER, (PhD)"
+site_url = "https://website.vincent-roger.fr/"
+repo_url = "https://github.com/vroger11/vroger11.github.io"
+site_description = "Vincent Roger's website and blog."
+copyright = "Copyright &copy; 2019-2026 Vincent Roger."
+
+docs_dir = "docs"
+site_dir = "site"
+
+# The direct `zensical build` command builds the English site only.
+exclude_docs = """
+/fr/
+"""
+
+extra_css = ["assets/stylesheets/extra.css"]
+extra_javascript = [
+  "https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js",
+]
+
+[project.theme]
+variant = "classic"
+custom_dir = "overrides"
+logo = "assets/logo.svg"
+favicon = "assets/favicon.ico"
+language = "en"
+features = [
+  "navigation.tracking",
+  "navigation.tabs",
+  "navigation.expand",
+  "navigation.top",
+  "search.suggest",
+  "search.highlight",
+  "content.code.copy",
+]
+
+[project.theme.font]
+text = "Noto Sans"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme)"
+primary = "black"
+accent = "green"
+toggle = { icon = "material/brightness-auto", name = "Switch to light mode" }
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: light)"
+scheme = "default"
+primary = "black"
+accent = "green"
+toggle = { icon = "material/brightness-7", name = "Switch to dark mode" }
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: dark)"
+scheme = "slate"
+primary = "black"
+accent = "green"
+toggle = { icon = "material/brightness-4", name = "Switch to light mode" }
+
+[project.markdown_extensions]
+attr_list = {}
+admonition = {}
+footnotes = {}
+md_in_html = {}
+
+[project.markdown_extensions.toc]
+permalink = "#"
+
+[project.markdown_extensions.pymdownx.arithmatex]
+generic = true
+
+[project.markdown_extensions.pymdownx.details]
+
+[project.markdown_extensions.pymdownx.snippets]
+base_path = ["docs"]
+check_paths = true
+
+[project.markdown_extensions.pymdownx.superfences]
+custom_fences = [
+  { name = "mermaid", class = "mermaid", format = "pymdownx.superfences.fence_code_format" },
+]
+
+[project.markdown_extensions.pymdownx.tabbed]
+alternate_style = true
+
+[project.markdown_extensions.pymdownx.emoji]
+emoji_index = "zensical.extensions.emoji.twemoji"
+emoji_generator = "zensical.extensions.emoji.to_svg"
+
+[project.plugins.awesome-nav]
+
+[project.plugins.redirects]
+
+[project.plugins.search]
+
+[project.plugins.tags]
+
+[project.plugins.glightbox]
+auto = true
+manual = false
+auto_caption = false
+caption_position = "bottom"
+skip_classes = ["custom-skip-class-name"]
+
+[project.plugins.git-revision-date-localized]
+enable_creation_date = true
+exclude = [
+  "index.md",
+  "contact.md",
+  "blog/index.md",
+  "fr/index.md",
+  "fr/contact.md",
+  "fr/blog/index.md",
+]
+
+[project.plugins.rss]
+length = 30
+match_path = "blog/.*"
+pretty_print = false
+
+[project.plugins.rss.date_from_meta]
+as_creation = "date"
+datetime_format = "%Y-%m-%d"
+
+[project.extra]
+# Keep the language selector available on every page.
+[[project.extra.alternate]]
+name = "English"
+link = "/"
+lang = "en"
+
+[[project.extra.alternate]]
+name = "Français"
+link = "/fr/"
+lang = "fr"
+
+[[project.extra.social]]
+icon = "fontawesome/brands/linkedin"
+link = "https://www.linkedin.com/in/vroger11/"
+name = "Vincent Roger on LinkedIn"
+
+[[project.extra.social]]
+icon = "fontawesome/brands/github"
+link = "https://github.com/vroger11"
+name = "Vincent Roger on Github"
+
+[[project.extra.social]]
+icon = "fontawesome/brands/reddit"
+link = "https://www.reddit.com/user/vroger11/"
+name = "Vincent Roger on Reddit"
+
+[[project.extra.social]]
+icon = "fontawesome/solid/square-rss"
+link = "https://website.vincent-roger.fr/feed_rss_created.xml"
+name = "Blog RSS feed"
+
+[project.extra.analytics]
+provider = "google"
+property = "G-F0PYQHTR42"
+
+# French-only overrides. scripts/build_site.py merges these into [project].
+[locales.fr]
+exclude_docs = """
+/*.md
+/blog/
+/CNAME
+"""
+
+[locales.fr.theme]
+language = "fr"
+
+[locales.fr.plugins.awesome-nav]
+enabled = false
+
+[locales.fr.plugins.rss]
+enabled = false

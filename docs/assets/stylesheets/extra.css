@@ -1,8 +1,10 @@
 /* Invert Previous and Next for the footer */
+.md-footer__link--prev,
 .md-footer-nav__link--prev {
     order: 1;
 }
 
+.md-footer__link--next,
 .md-footer-nav__link--next {
     order: 2;
 }

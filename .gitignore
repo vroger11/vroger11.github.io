@@ -4,8 +4,11 @@ __pycache__/
 *.pyo
 *.pyd
 
-# MkDocs build files
+# Zensical build files
 site/
+.build/
+.zensical-build-*.toml
+.cache/
 
 # Jupyter Notebook checkpoints
 .ipynb_checkpoints

@@ -16,8 +16,22 @@ And prek to ensure quality.
 uv run prek install
 ```
 
-To try locally your modifications:
+To build the complete bilingual site (English at `/`, French at `/fr/`):
 
 ```bash
-uv run mkdocs serve
+uv run python scripts/build_site.py
+```
+
+To build and preview it locally:
+
+```bash
+uv run python scripts/build_site.py --serve
+```
+
+Zensical does not support `mkdocs-static-i18n` yet, so the build script builds
+each language separately and merges the result. For a quick English-only
+preview with live reload, you can also run:
+
+```bash
+uv run zensical serve
 ```

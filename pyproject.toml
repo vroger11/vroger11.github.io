@@ -1,21 +1,12 @@
 [project]
 name = "vroger11-github-io"
 version = "0.1.0"
-description = "Add your description here"
+description = "Source of website.vincent-roger.fr"
 readme = "README.md"
 requires-python = ">=3.14"
 dependencies = [
-    "mkdocs-awesome-pages-plugin==2.10.1",
-    "mkdocs==1.6.1",
-    "mkdocs-get-deps==0.2.2",
-    "mkdocs-git-revision-date-localized-plugin==1.8.0",
-    "mkdocs-glightbox==0.5.3",
-    "mkdocs-material==9.8.2",
-    "mkdocs-material-extensions==1.3.1",
-    "mkdocs-mermaid2-plugin==1.2.3",
-    "mkdocs-redirects==1.2.3",
-    "mkdocs-static-i18n==1.3.1",
-    "mkdocs-rss-plugin==1.20.0",
+    "pyyaml>=6.0.2",
+    "zensical==0.1.6",
 ]
 
 [dependency-groups]
