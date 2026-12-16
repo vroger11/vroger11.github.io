@@ -55,7 +55,7 @@ Comme pour mon manuscrit, j'ai utilisé Latex avec beamer pour ma présentation!
 Maintenant parlons un peu de mon ressenti, j'étais stressé c'est sûr, ce moment m'intimidait... C'est tellement formel, surtout le temps pour réaliser la présentation (45 min dans mon cas). D'habitude quand je présente des choses, si je prends 5/10 minutes de plus ou de moins que prévu, c'est OK. Mais là, je n'avais pas cette marge d'erreur. Cela m'a stressé et même si j'ai beaucoup répété pour cette présentation, plus je me préparais, plus je me sentais stressé. Ce qui est amusant, c'est que lorsqu'il y avait des problèmes (des gens qui arrivaient alors que j'avais commencé, des diapositives manquantes, des diapositives qui n'étaient pas partagées au début et ainsi de suite), cela me faisait oublier les aspects stressants de l'expérience.
 Pour ceux qui n'étaient pas là, vous pouvez voir ma présentation/"performance":
 
-<iframe width="720" height="480"
+<iframe width="720" height="480" style="width: 100%; max-width: 720px; height: auto; aspect-ratio: 3 / 2;"
     src="https://www.youtube.com/embed/yvYZDBKdzB8">
 </iframe>
 

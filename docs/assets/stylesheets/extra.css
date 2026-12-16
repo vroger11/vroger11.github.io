@@ -16,7 +16,13 @@
 
 .md-grid {
     max-width: 1440px;
-    min-width: 360px;
+}
+
+/* Keep embedded interactive visualizations inside the content column */
+.md-typeset .plotly-graph-div,
+.md-typeset .bk-root {
+    max-width: 100%;
+    overflow-x: auto;
 }
 
 p {
