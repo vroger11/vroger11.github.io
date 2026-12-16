@@ -183,4 +183,25 @@ language = "fr"
 enabled = false
 
 [locales.fr.plugins.rss]
-enabled = false
+match_path = "fr/blog/.*"
+feeds_filenames = { json_created = "fr/feed_json_created.json", json_updated = "fr/feed_json_updated.json", rss_created = "fr/feed_rss_created.xml", rss_updated = "fr/feed_rss_updated.xml" }
+
+[[locales.fr.extra.social]]
+icon = "fontawesome/brands/linkedin"
+link = "https://www.linkedin.com/in/vroger11/"
+name = "Vincent Roger sur LinkedIn"
+
+[[locales.fr.extra.social]]
+icon = "fontawesome/brands/github"
+link = "https://github.com/vroger11"
+name = "Vincent Roger sur GitHub"
+
+[[locales.fr.extra.social]]
+icon = "fontawesome/brands/reddit"
+link = "https://www.reddit.com/user/vroger11/"
+name = "Vincent Roger sur Reddit"
+
+[[locales.fr.extra.social]]
+icon = "fontawesome/solid/square-rss"
+link = "https://website.vincent-roger.fr/fr/feed_rss_created.xml"
+name = "Flux RSS du blogue"

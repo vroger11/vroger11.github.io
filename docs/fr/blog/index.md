@@ -47,4 +47,4 @@ Vous pouvez également rechercher un article par son tag ou utiliser les catégo
 
     J'ai également présenté une [enquête sur les outils de visualisation de données en Python](2023/12-03-tools-python-dataviz.md) pour l'association Toulouse Dataviz.
 
-Pour ne manquer aucune publication, abonnez-vous à mon [flux Atom/RSS](https://website.vincent-roger.fr/feed_rss_created.xml) et/ou à mes réseaux sociaux.
+Pour ne manquer aucune publication, abonnez-vous à mon [flux RSS](https://website.vincent-roger.fr/fr/feed_rss_created.xml) et/ou à mes réseaux sociaux.

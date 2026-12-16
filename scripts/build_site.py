@@ -16,13 +16,16 @@ from __future__ import annotations
 import argparse
 import copy
 import functools
+import html
 import json
+import re
 import shutil
 import subprocess
 import sys
 import xml.etree.ElementTree as ET
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+from urllib.parse import urljoin, urlsplit, urlunsplit
 
 import tomllib
 import yaml
@@ -273,6 +276,213 @@ def _merge_sitemaps(en_site: Path, fr_site: Path, output: Path, site_url: str) -
     tree.write(output, encoding="utf-8", xml_declaration=True)
 
 
+# ---------------------------------------------------------------------------
+# Post-processing
+# ---------------------------------------------------------------------------
+
+
+_FEED_ITEM_RE = re.compile(
+    r"(?P<prefix><item>.*?<description>)(?P<description>.*?)"
+    r"(?P<suffix></description>.*?</item>)",
+    re.S,
+)
+_FEED_LINK_RE = re.compile(r"<link>(.*?)</link>", re.S)
+_HTML_ATTR_RE = re.compile(r'(?P<prefix>\b(?:href|src)=")(?P<url>[^"]+)(?P<suffix>")')
+
+
+def _resolve_feed_url(item_url: str, url: str) -> str:
+    """Resolve a relative link from a feed item to an absolute URL.
+
+    Feed descriptions are generated from the beginning of a page, so relative
+    Markdown links such as ``../2022/post.md`` would otherwise stay broken in
+    feed readers. Resolve them relative to the source page directory and turn
+    ``.md`` targets into directory URLs.
+    """
+    if not url or url.startswith(("#", "http:", "https:", "mailto:", "tel:", "data:", "javascript:", "//")):
+        return url
+
+    base = urlsplit(item_url)
+    parent_path = base.path.rstrip("/").rsplit("/", 1)[0] + "/"
+    parent_url = urlunsplit((base.scheme, base.netloc, parent_path, "", ""))
+    resolved = urlsplit(urljoin(parent_url, url))
+    path = resolved.path
+    if path.endswith(".md"):
+        path = path[:-3] + "/"
+    return urlunsplit((resolved.scheme, resolved.netloc, path, resolved.query, resolved.fragment))
+
+
+def _rewrite_feed_html(content: str, item_url: str) -> str:
+    def replace(match: re.Match[str]) -> str:
+        resolved = _resolve_feed_url(item_url, match.group("url"))
+        return f'{match.group("prefix")}{html.escape(resolved, quote=True)}{match.group("suffix")}'
+
+    return _HTML_ATTR_RE.sub(replace, content)
+
+
+def _fix_xml_feed(path: Path) -> None:
+    text = path.read_text(encoding="utf-8")
+
+    def replace_item(match: re.Match[str]) -> str:
+        body = match.group(0)
+        link_match = _FEED_LINK_RE.search(body)
+        if not link_match:
+            return body
+        item_url = html.unescape(link_match.group(1).strip())
+        description = html.unescape(match.group("description"))
+        rewritten = _rewrite_feed_html(description, item_url)
+        escaped = html.escape(rewritten, quote=True)
+        return f"{match.group('prefix')}{escaped}{match.group('suffix')}"
+
+    path.write_text(_FEED_ITEM_RE.sub(replace_item, text), encoding="utf-8")
+
+
+def _fix_json_feed(path: Path) -> None:
+    data = json.loads(path.read_text(encoding="utf-8"))
+    for item in data.get("items", []):
+        item_url = item.get("url") or item.get("id") or ""
+        if isinstance(item.get("content_html"), str):
+            item["content_html"] = _rewrite_feed_html(item["content_html"], item_url)
+    path.write_text(
+        json.dumps(data, ensure_ascii=False, separators=(",", ":")),
+        encoding="utf-8",
+    )
+
+
+def _fix_feeds(site_dir: Path) -> None:
+    for path in sorted(site_dir.rglob("feed_rss_*.xml")):
+        _fix_xml_feed(path)
+    for path in sorted(site_dir.rglob("feed_json_*.json")):
+        _fix_json_feed(path)
+
+
+def _image_dimensions(path: Path) -> tuple[int, int] | None:
+    """Return image dimensions using only the standard library."""
+    suffix = path.suffix.lower()
+    data = path.read_bytes()
+    if suffix == ".webp":
+        if data[:4] != b"RIFF" or data[8:12] != b"WEBP":
+            return None
+        pos = 12
+        while pos + 8 <= len(data):
+            fourcc = data[pos : pos + 4]
+            size = int.from_bytes(data[pos + 4 : pos + 8], "little")
+            payload = pos + 8
+            if fourcc == b"VP8X":
+                width = int.from_bytes(data[payload + 4 : payload + 7], "little") + 1
+                height = int.from_bytes(data[payload + 7 : payload + 10], "little") + 1
+                return width, height
+            if fourcc == b"VP8 " and data[payload + 3 : payload + 6] == b"\x9d\x01\x2a":
+                width = int.from_bytes(data[payload + 6 : payload + 8], "little") & 0x3FFF
+                height = int.from_bytes(data[payload + 8 : payload + 10], "little") & 0x3FFF
+                return width, height
+            if fourcc == b"VP8L" and data[payload] == 0x2F:
+                bits = int.from_bytes(data[payload + 1 : payload + 5], "little")
+                width = (bits & 0x3FFF) + 1
+                height = ((bits >> 14) & 0x3FFF) + 1
+                return width, height
+            pos = payload + size + (size & 1)
+        return None
+    if suffix == ".png" and data[:8] == b"\x89PNG\r\n\x1a\n":
+        return (
+            int.from_bytes(data[16:20], "big"),
+            int.from_bytes(data[20:24], "big"),
+        )
+    if suffix == ".gif" and data[:3] == b"GIF":
+        return (
+            int.from_bytes(data[6:8], "little"),
+            int.from_bytes(data[8:10], "little"),
+        )
+    if suffix == ".svg":
+        text = data.decode("utf-8", errors="ignore")
+        view_box = re.search(r'viewBox="([^"]+)"', text)
+        if view_box:
+            parts = view_box.group(1).replace(",", " ").split()
+            if len(parts) == 4:
+                return round(float(parts[2])), round(float(parts[3]))
+        width = re.search(r'\bwidth="([0-9.]+)', text)
+        height = re.search(r'\bheight="([0-9.]+)', text)
+        if width and height:
+            return round(float(width.group(1))), round(float(height.group(1)))
+    return None
+
+
+_IMG_TAG_RE = re.compile(r"<img\b[^>]*>")
+_IMG_ATTR_RE = re.compile(r'([a-zA-Z_:][-a-zA-Z0-9_:.]*)(?:\s*=\s*"([^"]*)")?')
+_SUPPORTED_IMAGE_SUFFIXES = {".webp", ".png", ".gif", ".svg"}
+
+
+def _enhance_img_tag(tag: str, html_path: Path, site_dir: Path) -> str:
+    inner = tag[4:-1].rstrip("/").strip()
+    attributes: list[tuple[str, str | None]] = []
+    for match in _IMG_ATTR_RE.finditer(inner):
+        name = match.group(1).lower()
+        value = match.group(2)
+        if name in {"loading", "decoding"}:
+            continue
+        attributes.append((name, value))
+    values = {name: value or "" for name, value in attributes}
+    src = values.get("src", "")
+    if not src or src.startswith(("http:", "https:", "data:", "//")):
+        return tag
+    if "assets/images/flags/" in src or "logo.svg" in src:
+        return tag
+    clean_src = src.split("#", 1)[0].split("?", 1)[0]
+    target = (
+        (site_dir / clean_src.lstrip("/")).resolve()
+        if clean_src.startswith("/")
+        else (html_path.parent / clean_src).resolve()
+    )
+    if not target.is_file() or target.suffix.lower() not in _SUPPORTED_IMAGE_SUFFIXES:
+        return tag
+    # Leave the hero portrait on the homepage eager and untouched.
+    rel_html = html_path.relative_to(site_dir).as_posix()
+    if rel_html in {"index.html", "fr/index.html"}:
+        return tag
+    if "style" in values and ("width" in values["style"] or "height" in values["style"]):
+        return tag
+
+    dimensions = _image_dimensions(target)
+    if not dimensions:
+        return tag
+    intrinsic_w, intrinsic_h = dimensions
+    existing_width = values.get("width", "")
+    width_match = re.match(r"\s*([0-9]+)", existing_width)
+    display_w = int(width_match.group(1)) if width_match else intrinsic_w
+    display_h = round(display_w * intrinsic_h / intrinsic_w)
+
+    new_attributes: list[tuple[str, str | None]] = [("loading", "lazy"), ("decoding", "async")]
+    for name, value in attributes:
+        if name in {"width", "height"}:
+            continue
+        new_attributes.append((name, value))
+    new_attributes.append(("width", str(display_w)))
+    new_attributes.append(("height", str(display_h)))
+    rendered = " ".join(
+        f'{name}="{value}"' if value is not None else name
+        for name, value in new_attributes
+    )
+    return f"<img {rendered} />"
+
+
+def _enhance_html_images(site_dir: Path) -> None:
+    for html_path in sorted(site_dir.rglob("*.html")):
+        relative_parts = html_path.relative_to(site_dir).parts
+        if "assets" in relative_parts:
+            continue
+        text = html_path.read_text(encoding="utf-8", errors="ignore")
+        updated = _IMG_TAG_RE.sub(
+            lambda match: _enhance_img_tag(match.group(0), html_path, site_dir),
+            text,
+        )
+        if updated != text:
+            html_path.write_text(updated, encoding="utf-8")
+
+
+def _remove_nav_artifacts(site_dir: Path) -> None:
+    for nav_file in site_dir.rglob(".nav.yml"):
+        nav_file.unlink()
+
+
 def _merge_sites(en_site: Path, fr_site: Path, site_url: str) -> None:
     if SITE_DIR.exists():
         shutil.rmtree(SITE_DIR)
@@ -287,6 +497,12 @@ def _merge_sites(en_site: Path, fr_site: Path, site_url: str) -> None:
         SITE_DIR / "sitemap.xml",
         site_url,
     )
+    cname = ROOT / "CNAME"
+    if cname.is_file():
+        shutil.copy2(cname, SITE_DIR / "CNAME")
+    _remove_nav_artifacts(SITE_DIR)
+    _enhance_html_images(SITE_DIR)
+    _fix_feeds(SITE_DIR)
 
     # GitHub Pages should not run Jekyll on the generated site.
     (SITE_DIR / ".nojekyll").touch()
